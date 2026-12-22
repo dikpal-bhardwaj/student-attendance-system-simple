@@ -1,0 +1,27 @@
+# Local environment / IDE / OS files
+.env
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local SQLite fallback database when previewing without XAMPP
+database/*.sqlite
+database/*.db
+database/*.db-journal
+
+# LaTeX build artifacts (keep compiled Report.pdf and ppt.pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.vrb
