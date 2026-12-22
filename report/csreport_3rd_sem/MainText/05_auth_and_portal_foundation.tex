@@ -1,0 +1,70 @@
+\section{Part 2 Implementation: Login, Signup, and Role Portals}
+
+\subsection{Authentication and Registration Design}
+Under the ongoing Part 2 milestone, the user authentication and account registration subsystem has been completed cleanly for all three user roles (\textbf{Admin}, \textbf{Teacher}, and \textbf{Student}) \cite{phpdocs}:
+\begin{itemize}
+    \item \textbf{Role-Tabbed Sign In (\texttt{login.php}):} Validates selected role, username, and password against the corresponding database table via PDO prepared statements and verifies passwords using PHP \texttt{password\_verify()}. Includes Vanilla JS password show/hide toggles and demo quick-fill buttons.
+    \item \textbf{Role-Based Signup (\texttt{signup.php}):} Allows new users to register as \textbf{Admin}, \textbf{Teacher}, or \textbf{Student}. Vanilla JavaScript (\texttt{assets/js/main.js}) dynamically adjusts the ID label and enables \texttt{Roll\_No} / \texttt{Class} fields only when \textbf{Student} is selected. Server-side PHP validates uniqueness across IDs, usernames, and \texttt{(Roll\_No, Class)}, hashes passwords using \texttt{password\_hash(..., PASSWORD\_DEFAULT)}, inserts the record into MySQL, and starts the user's session.
+    \item \textbf{Session Management \& Role Guards (\texttt{includes/auth.php}, \texttt{logout.php}):} Uses \texttt{session\_regenerate\_id(true)} on login/signup, \texttt{httponly} cookies, and \texttt{requireRole()} on every dashboard so unauthorized or cross-role access redirects automatically back to the proper portal. \texttt{logout.php} clears the session safely via a \texttt{POST} form button.
+\end{itemize}
+
+\subsection{Implemented Routes and Live Interface Verification}
+Table~\ref{tab:routes_built} lists all pages currently completed under Part 2. Figures~\ref{fig:login} through~\ref{fig:student_dash} show screenshots captured from the live PHP web application.
+
+\begin{table}[H]
+\centering
+\caption{Web Pages Completed Under Part 2 (Website Building --- Ongoing)}
+\label{tab:routes_built}
+\small
+\begin{tabular}{Y{4.4cm} Z{2.5cm} Y{6.7cm}}
+\toprule
+\textbf{File / Route} & \textbf{Access} & \textbf{Implemented Functionality} \\
+\midrule
+\texttt{index.php} & Public & Redirects to active role dashboard or \texttt{login.php}. \\
+\texttt{login.php} & Public & Role-tabbed login for Admin, Teacher, and Student with demo quick-fill. \\
+\texttt{signup.php} & Public & Multi-role registration inserting hashed credentials into MySQL. \\
+\texttt{logout.php} & Authenticated & Destroys session cookie via \texttt{POST} and returns to \texttt{login.php}. \\
+\texttt{admin/dashboard.php} & Admin & Live row totals, 3-part milestone table, and Teacher/Student lists. \\
+\texttt{teacher/dashboard.php} & Teacher & Faculty profile, recorded entry count, and class roster preview. \\
+\texttt{student/dashboard.php} & Student & Student profile details and current sample attendance counters. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{01-login.png}
+\caption{Part 2 Live View: Role-Tabbed Login Page (\texttt{login.php})}
+\label{fig:login}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\textwidth]{02-signup.png}
+\caption{Part 2 Live View: Multi-Role Signup Page (\texttt{signup.php})}
+\label{fig:signup}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{03-admin-dashboard.png}
+\caption{Part 2 Live View: Administrator Overview Portal (\texttt{admin/dashboard.php})}
+\label{fig:admin_dash}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{04-teacher-dashboard.png}
+\caption{Part 2 Live View: Faculty Overview Portal (\texttt{teacher/dashboard.php})}
+\label{fig:teacher_dash}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{05-student-dashboard.png}
+\caption{Part 2 Live View: Student Portal Overview (\texttt{student/dashboard.php})}
+\label{fig:student_dash}
+\end{figure}

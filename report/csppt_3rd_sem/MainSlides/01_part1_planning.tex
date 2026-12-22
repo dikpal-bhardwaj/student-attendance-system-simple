@@ -1,0 +1,168 @@
+%----------------------------------------------------------------------------------------
+%	 PART 1: PLANNING & RECAP
+%----------------------------------------------------------------------------------------
+\section{Part 1: Planning \& Recap}
+
+\begin{chapter}[Assets/ppt/GAUHATIw]{}{Part 1: Planning \& Recap}
+  \begin{enumerate}
+    \item Three-Part Project Division (Planning, Website Building, Finishing)
+    \item Problem Statement, Literature \& Use Case Model
+    \item Level 0 Context \& Connected Level 1 Data Flow Diagrams
+  \end{enumerate}
+\end{chapter}
+
+\begin{frame}{Three-Part Project Planning Roadmap}
+  \small
+  \begin{itemize}
+    \item Following supervisor guidance, the project lifecycle is organized into \textbf{three simple, progressive parts}:
+  \end{itemize}
+  \vspace{0.45em}
+  \centering
+  \resizebox{0.96\linewidth}{!}{%
+  \begin{tikzpicture}[
+      done/.style={draw=sintefgreen, thick, rectangle, rounded corners=3pt, fill=sintefgreenbg, minimum width=4.3cm, minimum height=2.55cm, align=center, font=\scriptsize},
+      active/.style={draw=maincolor, very thick, rectangle, rounded corners=3pt, fill=sintefbluebg, minimum width=4.6cm, minimum height=2.55cm, align=center, font=\scriptsize},
+      planned/.style={draw=sintefslate, dashed, rectangle, rounded corners=3pt, fill=sintefbg, minimum width=4.3cm, minimum height=2.55cm, align=center, font=\scriptsize},
+      arr/.style={-{Stealth[length=2.3mm]}, thick, draw=maincolor}
+  ]
+      \node[done] (p1) at (0, 0) {\textbf{PART 1: Planning}\\[2pt]\textit{[Completed]}\\[3pt]1st Seminar PPT \& Report\\Use Case, DFDs, ERD,\\Proposed Stack};
+      \node[active] (p2) at (5.3, 0) {\textbf{PART 2: Website Building}\\[2pt]\textit{[Ongoing --- This Seminar]}\\[3pt]MySQL Schema \& Seed Done;\\Login/Signup (3 Roles) Done;\\Marking \& Reports Remaining};
+      \node[planned] (p3) at (10.6, 0) {\textbf{PART 3: Finishing Steps}\\[2pt]\textit{[Upcoming]}\\[3pt]Final Testing, XAMPP QA,\\Print Report Polish,\\Final Report \& Demo};
+
+      \draw[arr] (p1.east) -- (p2.west);
+      \draw[arr] (p2.east) -- (p3.west);
+  \end{tikzpicture}%
+  }
+  \vspace{0.45em}
+  \begin{itemize}
+    \item \textbf{Seminar \# 2 Focus:} Demonstrates completed database and authentication portals under \textbf{Part 2 (Ongoing)}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Part 1 Recap: Problem \& Use Cases}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.44\textwidth}
+      \textbf{\color{maincolor}Key Findings from Part 1}
+      \vspace{0.3em}
+      \small
+      \begin{itemize}
+        \item Manual attendance wastes class time, risks record loss, and makes percentage calculation error-prone.
+        \item Identified three actors: \textbf{Admin}, \textbf{Teacher}, and \textbf{Student}.
+        \item Prior web systems show role-based databases remove hardware complexity.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \centering
+      \resizebox{0.89\linewidth}{!}{%
+      \begin{tikzpicture}[
+          actor/.style={draw=black!75, fill=sintefbg, rectangle, rounded corners=2pt, minimum width=1.85cm, minimum height=0.72cm, font=\small\bfseries},
+          usecase/.style={draw=maincolor, thick, ellipse, fill=white, minimum width=3.45cm, minimum height=0.78cm, font=\small, align=center},
+          sys/.style={draw=red!65!black, thick, fill=sintefbg!55}
+      ]
+          \draw[sys] (-2.25, -3.15) rectangle (2.25, 3.35);
+          \node[font=\small\bfseries] at (0, 3.7) {Student Attendance System};
+
+          \node[usecase] (u1) at (0, 2.7) {Check Details};
+          \node[usecase] (u2) at (0, 1.4) {Update Details};
+          \node[usecase] (u3) at (0, 0.1) {Generate Reports};
+          \node[usecase] (u4) at (0, -1.2) {View Reports};
+          \node[usecase] (u5) at (0, -2.5) {Input Attendance};
+
+          \node[actor] (admin) at (-4.3, 0.1) {Admin};
+          \node[actor] (teacher) at (4.3, 1.1) {Teacher};
+          \node[actor] (student) at (4.3, -1.2) {Student};
+
+          \draw[->, >=stealth, thick, black!70] (admin.east) -- (u1.west);
+          \draw[->, >=stealth, thick, black!70] (admin.east) -- (u2.west);
+          \draw[->, >=stealth, thick, black!70] (admin.east) -- (u3.west);
+          \draw[->, >=stealth, thick, black!70] (admin.east) -- (u4.west);
+          \draw[->, >=stealth, thick, black!70] (admin.east) -- (u5.west);
+
+          \draw[->, >=stealth, thick, black!70] (teacher.west) -- (u1.east);
+          \draw[->, >=stealth, thick, black!70] (teacher.west) -- (u3.east);
+          \draw[->, >=stealth, thick, black!70] (teacher.west) -- (u4.east);
+          \draw[->, >=stealth, thick, black!70] (teacher.west) -- (u5.east);
+
+          \draw[->, >=stealth, thick, black!70] (student.west) -- (u4.east);
+      \end{tikzpicture}%
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Part 1 Recap: Context \& Level 1 DFDs}
+  \small
+  \begin{itemize}
+    \item \textbf{Part 2 Implementation Bridge:} Creates data stores \texttt{D1}--\texttt{D3} and completes \textbf{Process 1.0 (Login \& Signup)}.
+  \end{itemize}
+  \vspace{0.15em}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{%
+      \begin{tikzpicture}[
+          entity/.style={draw=black!75, fill=sintefbg, rectangle, minimum width=2.0cm, minimum height=0.75cm, font=\small\bfseries, align=center},
+          proc/.style={draw=maincolor, thick, fill=white, ellipse, minimum width=3.8cm, minimum height=1.75cm, font=\small\bfseries, align=center},
+          flow/.style={-{Stealth[length=2mm]}, thick, draw=black!75},
+          lbl/.style={font=\scriptsize, align=center}
+      ]
+          \node[proc] (sys) at (0, 0) {0.0\\Student Attendance\\System};
+          \node[entity] (teacher) at (-6.0, 0) {Teacher};
+          \node[entity] (student) at (6.0, 0) {Student};
+          \node[entity] (admin) at (0, -3.0) {Admin};
+
+          \draw[flow] ([yshift=6pt]teacher.east) -- node[lbl, above=2pt, pos=0.45] {Mark / Reports} (sys.166);
+          \draw[flow] (sys.194) -- node[lbl, below=2pt, pos=0.55] {Confirmations} ([yshift=-6pt]teacher.east);
+
+          \draw[flow] ([yshift=6pt]student.west) -- node[lbl, above=2pt, pos=0.45] {View Login} (sys.14);
+          \draw[flow] (sys.346) -- node[lbl, below=2pt, pos=0.55] {Summary \& Log} ([yshift=-6pt]student.west);
+
+          \draw[flow] ([xshift=-10pt]admin.north) -- node[lbl, left=3pt] {Manage\\Users} ([xshift=-10pt]sys.south);
+          \draw[flow] ([xshift=10pt]sys.south) -- node[lbl, right=3pt] {System\\Reports} ([xshift=10pt]admin.north);
+      \end{tikzpicture}%
+      }\\[0.2em]
+      {\scriptsize\textit{Level 0 Context DFD}}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{%
+      \begin{tikzpicture}[
+          entity/.style={draw=black!75, fill=sintefbg, rectangle, minimum width=2.2cm, minimum height=0.68cm, font=\scriptsize\bfseries, align=center},
+          proc/.style={draw=maincolor, thick, fill=white, ellipse, minimum width=2.9cm, minimum height=0.85cm, font=\scriptsize\bfseries, align=center},
+          store/.style={draw=black!75, thick, rectangle, minimum width=2.8cm, minimum height=0.68cm, font=\scriptsize, align=center, fill=sintefbg},
+          flow/.style={-{Stealth[length=1.8mm]}, thick, draw=black!70},
+          lbl/.style={font=\tiny, align=center}
+      ]
+          \node[entity] (e1) at (-5.6, 3.0) {All Roles};
+          \node[proc] (p1) at (0, 3.0) {1.0 Login / Signup};
+          \node[store] (d1) at (5.5, 3.0) {D1: Credentials};
+
+          \node[entity] (e2) at (-5.6, 1.0) {Admin};
+          \node[proc] (p2) at (0, 1.0) {2.0 Manage Users};
+          \node[store] (d2) at (5.5, 1.0) {D2: Student/Teacher};
+
+          \node[entity] (e3) at (-5.6, -1.0) {Teacher/Admin};
+          \node[proc] (p3) at (0, -1.0) {3.0 Mark Attendance};
+          \node[store] (d3) at (5.5, -1.0) {D3: Attendance};
+
+          \node[entity] (e4) at (-5.6, -3.0) {All Roles};
+          \node[proc] (p4) at (0, -3.0) {4.0 View Reports};
+
+          \draw[flow] (e1.east) -- node[lbl, above=1pt] {Credentials} (p1.west);
+          \draw[flow] (p1.east) -- node[lbl, above=1pt] {Verify / Add} (d1.west);
+          \draw[flow] (e2.east) -- node[lbl, above=1pt] {Manage} (p2.west);
+          \draw[flow] (p2.east) -- node[lbl, above=1pt] {Save} (d2.west);
+          \draw[flow] ([xshift=-20pt]d2.south) |- node[lbl, above=1pt, pos=0.75] {Fetch Roster} (p3.22 |- 0, 0.10) -- (p3.22);
+          \draw[flow] (e3.east) -- node[lbl, above=1pt] {Mark} (p3.west);
+          \draw[flow] (p3.east) -- node[lbl, above=1pt] {Save} (d3.west);
+          \draw[flow] (e4.east) -- node[lbl, above=1pt] {Query} (p4.west);
+          \draw[flow] (d3.south) |- node[lbl, below right, pos=0.65] {Fetch} (p4.east);
+          \draw[flow] (p1.south) -- node[lbl, left=2pt] {Auth} (p2.north);
+          \draw[flow] (p2.south) -- node[lbl, left=2pt] {Class List} (p3.north);
+          \draw[flow] (p3.south) -- node[lbl, left=2pt] {Records} (p4.north);
+      \end{tikzpicture}%
+      }\\[0.2em]
+      {\scriptsize\textit{Connected Level 1 DFD Processes}}
+    \end{column}
+  \end{columns}
+\end{frame}

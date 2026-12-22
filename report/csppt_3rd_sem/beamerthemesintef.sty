@@ -1,0 +1,305 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Gauhati University CS SINTEF Beamer Theme (Reference-Matched Edition)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemesintef}[2026/12/22 GU CS SINTEF Beamer Theme]
+
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+\RequirePackage{calc}
+\RequirePackage{etoolbox}
+\RequirePackage{environ}
+\RequirePackage{lmodern}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+% Exact Gauhati SINTEF Deep Navy Palette (#003366)
+\definecolor{maincolor}{RGB}{0, 51, 102}
+\definecolor{sintefaccent}{RGB}{0, 86, 163}
+\definecolor{sintefdim}{RGB}{92, 122, 152}
+\definecolor{sintefslate}{RGB}{65, 80, 96}
+\definecolor{sintefbg}{RGB}{242, 245, 250}
+\definecolor{sintefborder}{RGB}{203, 213, 225}
+\definecolor{sintefgreen}{RGB}{22, 101, 52}
+\definecolor{sintefgreenbg}{RGB}{240, 253, 244}
+\definecolor{sintefbluebg}{RGB}{236, 243, 252}
+
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+
+% Frame colors (NOTE: empty bg= prevents white header bar on dark Outline slides)
+\setbeamercolor{normal text}{fg=black!86,bg=white}
+\setbeamercolor{structure}{fg=maincolor}
+\setbeamercolor{title}{fg=maincolor}
+\setbeamercolor{subtitle}{fg=maincolor}
+\setbeamercolor{author}{fg=black!90}
+\setbeamercolor{institute}{fg=black!80}
+\setbeamercolor{date}{fg=black!80}
+\setbeamercolor{frametitle}{fg=maincolor,bg=}
+\setbeamercolor{framesubtitle}{fg=maincolor,bg=}
+\setbeamercolor{item}{fg=maincolor}
+\setbeamercolor{subitem}{fg=sintefaccent}
+\setbeamercolor{block title}{bg=maincolor,fg=white}
+\setbeamercolor{block body}{bg=sintefbg,fg=black!86}
+
+% TOC highlighting on dark Presentation Outline frames
+\setbeamercolor{section in toc}{fg=white}
+\setbeamercolor{section in toc shaded}{fg=sintefdim}
+\setbeamertemplate{section in toc}{%
+  {\raisebox{0.15ex}{\tiny$\blacktriangleright$}\hspace{0.45em}\textbf{\inserttocsection}}%
+}
+\setbeamertemplate{section in toc shaded}{%
+  \begin{colormixin}{38!maincolor}\usebeamercolor[fg]{section in toc}%
+    {\raisebox{0.15ex}{\tiny$\blacktriangleright$}\hspace{0.45em}\inserttocsection}%
+  \end{colormixin}%
+}
+
+\setbeamertemplate{itemize item}{\raisebox{0.12ex}{\tiny\color{maincolor}$\blacksquare$}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.1ex}{\tiny\color{sintefaccent}$\blacktriangleright$}}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% Wide 0.94cm horizontal margins matching reference slides
+\setbeamersize{text margin left=0.94cm, text margin right=0.94cm}
+
+% Custom metadata commands
+\def\@idnumber{}
+\newcommand{\IDnumber}[1]{\def\@idnumber{#1}}
+
+\def\@course{}
+\newcommand{\course}[1]{\def\@course{#1}}
+
+\def\@titlebgimage{}
+\newif\if@titlebgsplit
+\@titlebgsplitfalse
+\newcommand{\titlebackground}{\@ifstar{\@titlebgstar}{\@titlebgfull}}
+\newcommand{\@titlebgstar}[1]{\@titlebgsplittrue\def\@titlebgimage{#1}}
+\newcommand{\@titlebgfull}[1]{\@titlebgsplitfalse\def\@titlebgimage{#1}}
+
+\newif\if@sintefdarkslide
+\@sintefdarkslidefalse
+
+% Helper macro to draw the 1.45cm top-left square University Seal badge flush at top edge
+\newcommand{\@drawcornerlogo}{%
+  \if@sintefdarkslide
+    \IfFileExists{Assets/ppt/logo_white.png}{%
+      \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=north west, inner sep=0pt] at ([xshift=0.94cm]current page.north west) {%
+          \includegraphics[width=1.45cm,height=1.45cm]{Assets/ppt/logo_white.png}%
+        };
+      \end{tikzpicture}%
+    }{}%
+  \else
+    \IfFileExists{Assets/ppt/logo_navy.png}{%
+      \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=north west, inner sep=0pt] at ([xshift=0.94cm]current page.north west) {%
+          \includegraphics[width=1.45cm,height=1.45cm]{Assets/ppt/logo_navy.png}%
+        };
+      \end{tikzpicture}%
+    }{}%
+  \fi
+}
+
+% Place corner square logo cleanly in headline (zero height overlay so frames align identically)
+\setbeamertemplate{headline}{%
+  \@drawcornerlogo%
+}
+
+% Frame title: sits cleanly beside top-left 1.45cm badge with generous top padding (never clips upward)
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.36cm}%
+  \hspace*{1.88cm}%
+  \begin{minipage}[t]{\dimexpr\textwidth-1.92cm\relax}%
+    \raggedright
+    \if@sintefdarkslide
+      {\fontsize{16}{18.5}\selectfont\bfseries\color{white}\insertframetitle\par}%
+      \ifx\insertsectionhead\@empty\else
+        \vspace{0.12em}{\fontsize{9.5}{11}\selectfont\color{white}\insertsectionnumber\hspace{0.4em}\insertsection\par}%
+      \fi
+    \else
+      {\fontsize{16}{18.5}\selectfont\bfseries\color{maincolor}\insertframetitle\par}%
+      \ifx\insertsectionhead\@empty\else
+        \vspace{0.12em}{\fontsize{9.5}{11}\selectfont\color{maincolor}\insertsectionnumber\hspace{0.4em}\insertsection\par}%
+      \fi
+    \fi
+  \end{minipage}%
+  \vspace*{0.16cm}%
+}
+
+% Bottom-left page number only (e.g., 1/21, 4/21), matching reference PDF
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox to \paperwidth{%
+    \hspace*{0.94cm}%
+    \if@sintefdarkslide
+      {\fontsize{9}{11}\selectfont\color{white}\insertframenumber/\inserttotalframenumber}%
+    \else
+      {\fontsize{9}{11}\selectfont\color{black!78}\insertframenumber/\inserttotalframenumber}%
+    \fi
+    \hfill
+  }%
+  \vspace*{0.34cm}%
+}
+
+% Title page matching Page 1 of reference PDF (starts strictly below 1.45cm badge)
+\setbeamertemplate{title page}{%
+  \vbox{}%
+  \vspace*{1.55cm}%
+  \hspace*{0.38cm}%
+  \begin{minipage}[t]{0.47\paperwidth}%
+    \raggedright
+    {\fontsize{16}{20}\selectfont\bfseries\color{maincolor}\inserttitle\par}%
+    \ifx\insertsubtitle\@empty\else
+      \vspace{0.16cm}%
+      {\fontsize{10.5}{13.5}\selectfont\color{maincolor}\insertsubtitle\par}%
+    \fi
+    \vspace{0.35cm}%
+    {\fontsize{12}{14.5}\selectfont\bfseries\color{black!90}\insertauthor\par}%
+    \ifx\@idnumber\@empty\else
+      \vspace{0.08cm}%
+      {\fontsize{9.5}{12}\selectfont\color{black!80}\textbf{Roll No:} \@idnumber\par}%
+    \fi
+    \ifx\@course\@empty\else
+      \vspace{0.06cm}%
+      {\fontsize{9.5}{12}\selectfont\color{black!80}\@course\par}%
+    \fi
+    \vspace{0.16cm}%
+    {\fontsize{9}{11.5}\selectfont\color{black!75}\insertinstitute\par}%
+    \vspace{0.16cm}%
+    {\fontsize{9}{11.5}\selectfont\color{black!75}\insertdate\par}%
+  \end{minipage}%
+}
+
+% \maketitle applies GAUHATI backdrop AND keeps bottom-left 1/N frame counter (matching Page 1)
+\renewcommand{\maketitle}{%
+  \begingroup
+  \@sintefdarkslidefalse
+  \ifx\@titlebgimage\@empty\else
+    \setbeamertemplate{background}{%
+      \includegraphics[width=\paperwidth,height=\paperheight]{\@titlebgimage}%
+    }%
+  \fi
+  \begin{frame}[t]
+    \titlepage
+  \end{frame}
+  \endgroup
+}
+
+% Automatic dark-navy "Presentation Outline" slide on each \section (matching Pages 2 & 5)
+\AtBeginSection[]{%
+  \begingroup
+  \@sintefdarkslidetrue
+  \setbeamercolor{background canvas}{bg=maincolor}%
+  \setbeamercolor{normal text}{fg=white,bg=maincolor}%
+  \usebeamercolor[fg]{normal text}%
+  \begin{frame}{Presentation Outline}
+    \vspace*{0.35cm}%
+    \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+        \fontsize{10.5}{17}\selectfont
+        \tableofcontents[currentsection, sections={1-2}]
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \fontsize{10.5}{17}\selectfont
+        \tableofcontents[currentsection, sections={3-4}]
+      \end{column}
+    \end{columns}
+  \end{frame}
+  \endgroup
+}
+
+% Chapter divider environment matching Pages 3 & 6 (starts cleanly below white badge)
+\NewEnviron{chapter}[3][]{%
+  \begingroup
+  \def\chapter@bg{#1}%
+  \def\chapter@kicker{#2}%
+  \def\chapter@title{#3}%
+  \@sintefdarkslidetrue
+  \ifx\chapter@bg\@empty
+    \setbeamercolor{background canvas}{bg=maincolor}%
+  \else
+    \setbeamertemplate{background}{%
+      \includegraphics[width=\paperwidth,height=\paperheight]{\chapter@bg}%
+    }%
+  \fi
+  \setbeamercolor{normal text}{fg=white,bg=maincolor}%
+  \setbeamercolor{itemize item}{fg=white}%
+  \setbeamercolor{enumerate item}{fg=white}%
+  \setbeamertemplate{itemize item}{\raisebox{0.12ex}{\tiny\color{white}$\blacksquare$}}%
+  \setbeamertemplate{enumerate item}{\color{white}\insertenumlabel.}%
+  \AtBeginEnvironment{enumerate}{\color{white}}%
+  \AtBeginEnvironment{itemize}{\color{white}}%
+  \begin{frame}[plain,t]
+    \@drawcornerlogo\par%
+    \nointerlineskip%
+    \usebeamercolor[fg]{normal text}%
+    \vspace*{2.35cm}%
+    \begin{minipage}[t]{0.47\paperwidth}%
+      \raggedright
+      \color{white}%
+      \ifx\chapter@kicker\@empty\else
+        {\fontsize{9}{11}\selectfont\color{white!80}\chapter@kicker}\\[0.20cm]%
+      \fi
+      {\fontsize{17.5}{21}\selectfont\bfseries\color{white}\chapter@title\par}%
+      \vspace{0.55cm}%
+      {\fontsize{10.5}{15.5}\selectfont\color{white}\BODY}%
+    \end{minipage}%
+  \end{frame}%
+  \endgroup
+}
+
+% Sidepic environment: \begin{sidepic}{image}{Frame Title} ... \end{sidepic}
+\NewEnviron{sidepic}[2]{%
+  \begin{frame}{#2}%
+    \begin{columns}[c,onlytextwidth]%
+      \begin{column}{0.48\textwidth}%
+        \BODY
+      \end{column}%
+      \begin{column}{0.48\textwidth}%
+        \centering
+        \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{#1}%
+      \end{column}%
+    \end{columns}%
+  \end{frame}%
+}
+
+% Textimg environment: \begin{textimg}{Frame Title}{image} ... \end{textimg}
+\NewEnviron{textimg}[2]{%
+  \begin{frame}{#1}%
+    \begin{columns}[T,onlytextwidth]%
+      \begin{column}{0.44\textwidth}%
+        \BODY
+      \end{column}%
+      \begin{column}{0.52\textwidth}%
+        \centering
+        \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{#2}%
+      \end{column}%
+    \end{columns}%
+  \end{frame}%
+}
+
+% Closing backmatter slide matching Page 9 of reference PDF
+\newcommand{\backmatter}{%
+  \begingroup
+  \@sintefdarkslidetrue
+  \setbeamercolor{background canvas}{bg=maincolor}%
+  \setbeamercolor{normal text}{fg=white,bg=maincolor}%
+  \usebeamercolor[fg]{normal text}%
+  \begin{frame}
+    \vfill
+    \begin{center}
+      \color{white}%
+      {\fontsize{20}{25}\selectfont\inserttitle\par}%
+      \vspace{0.75cm}%
+      {\fontsize{14.5}{18}\selectfont\itshape Thank you for listening!\par}%
+      \vspace{0.70cm}%
+      {\fontsize{9}{12}\selectfont\color{white!82}
+        \textbf{\insertauthor}\ifx\@idnumber\@empty\else\ (\@idnumber)\fi\quad\textbullet\quad\@course\\
+        Department of Computer Science, Gauhati University
+      }%
+    \end{center}
+    \vfill
+  \end{frame}%
+  \endgroup
+}
+
+\endinput

@@ -1,0 +1,179 @@
+\section{Part 2 Implementation: Relational Database Design and Seeding}
+
+\subsection{Entity-Relationship Model Realization}
+The conceptual Entity-Relationship Diagram from Seminar \# 1 has been translated into SQL DDL inside \texttt{database/schema.sql} (Figure~\ref{fig:erd}) \cite{mysqldocs}. One \textbf{Admin} oversees multiple \textbf{Teachers} and multiple \textbf{Students} ($1:N$, modeled via nullable foreign keys with \texttt{ON DELETE SET NULL}); one \textbf{Teacher} records multiple \textbf{Attendance} rows ($1:N$); and one \textbf{Student} holds multiple daily \textbf{Attendance} rows ($1:N$).
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    entity/.style={draw=black!80, thick, rectangle, fill=gray!8, minimum width=2.8cm, minimum height=0.95cm, font=\small\bfseries, align=center},
+    rel/.style={draw=blue!55!black, thick, diamond, aspect=1.7, fill=white, minimum width=2.1cm, font=\scriptsize\bfseries, align=center},
+    attr/.style={draw=black!60, ellipse, fill=white, font=\scriptsize, inner sep=2.2pt, minimum width=2.1cm},
+    line/.style={draw=black!65, thick}
+]
+    \node[entity] (admin) at (-4.6, 2.8) {ADMIN};
+    \node[entity] (teacher) at (4.6, 2.8) {TEACHER};
+    \node[entity] (student) at (-4.6, -2.0) {STUDENT};
+    \node[entity] (att) at (4.6, -2.0) {ATTENDANCE};
+
+    \node[rel] (r1) at (0, 2.8) {MANAGES};
+    \node[rel] (r2) at (-4.6, 0.4) {MANAGES};
+    \node[rel] (r3) at (4.6, 0.4) {MARKS};
+    \node[rel] (r4) at (0, -2.0) {HAS};
+
+    \draw[line] (admin.east) -- node[above, font=\scriptsize\bfseries, pos=0.35] {1} (r1.west);
+    \draw[line] (r1.east) -- node[above, font=\scriptsize\bfseries, pos=0.65] {N} (teacher.west);
+    \draw[line] (admin.south) -- node[left, font=\scriptsize\bfseries, pos=0.35] {1} (r2.north);
+    \draw[line] (r2.south) -- node[left, font=\scriptsize\bfseries, pos=0.65] {N} (student.north);
+    \draw[line] (teacher.south) -- node[right, font=\scriptsize\bfseries, pos=0.35] {1} (r3.north);
+    \draw[line] (r3.south) -- node[right, font=\scriptsize\bfseries, pos=0.65] {N} (att.north);
+    \draw[line] (student.east) -- node[above, font=\scriptsize\bfseries, pos=0.35] {1} (r4.west);
+    \draw[line] (r4.east) -- node[above, font=\scriptsize\bfseries, pos=0.65] {N} (att.west);
+
+    \node[attr] (a1) at (-8.3, 4.0) {\underline{Admin\_ID}};
+    \node[attr] (a2) at (-8.3, 3.2) {Name};
+    \node[attr] (a3) at (-8.3, 2.4) {Username};
+    \node[attr] (a4) at (-8.3, 1.6) {Password};
+    \draw[line] (a1.east) -- (admin.west);
+    \draw[line] (a2.east) -- (admin.west);
+    \draw[line] (a3.east) -- (admin.west);
+    \draw[line] (a4.east) -- (admin.west);
+
+    \node[attr] (t1) at (8.5, 4.2) {\underline{Teacher\_ID}};
+    \node[attr] (t2) at (8.5, 3.5) {Name};
+    \node[attr] (t3) at (8.5, 2.8) {Username};
+    \node[attr] (t4) at (8.5, 2.1) {Password};
+    \node[attr] (t5) at (8.5, 1.4) {Admin\_ID (FK)};
+    \draw[line] (t1.west) -- (teacher.east);
+    \draw[line] (t2.west) -- (teacher.east);
+    \draw[line] (t3.west) -- (teacher.east);
+    \draw[line] (t4.west) -- (teacher.east);
+    \draw[line] (t5.west) -- (teacher.east);
+
+    \node[attr] (s1) at (-8.4, -0.4) {\underline{Student\_ID}};
+    \node[attr] (s2) at (-8.4, -1.1) {Roll\_No};
+    \node[attr] (s3) at (-8.4, -1.8) {Name};
+    \node[attr] (s4) at (-8.4, -2.5) {Class};
+    \node[attr] (s5) at (-8.4, -3.2) {Username};
+    \node[attr] (s6) at (-8.4, -3.9) {Password};
+    \node[attr] (s7) at (-4.6, -3.8) {Admin\_ID (FK)};
+    \draw[line] (s1.east) -- (student.west);
+    \draw[line] (s2.east) -- (student.west);
+    \draw[line] (s3.east) -- (student.west);
+    \draw[line] (s4.east) -- (student.west);
+    \draw[line] (s5.east) -- (student.west);
+    \draw[line] (s6.east) -- (student.west);
+    \draw[line] (s7.north) -- (student.south);
+
+    \node[attr] (at1) at (8.6, -0.6) {\underline{Attendance\_ID}};
+    \node[attr] (at2) at (8.6, -1.3) {Student\_ID (FK)};
+    \node[attr] (at3) at (8.6, -2.0) {Teacher\_ID (FK)};
+    \node[attr] (at4) at (8.6, -2.7) {Date};
+    \node[attr] (at5) at (8.6, -3.4) {Status};
+    \draw[line] (at1.west) -- (att.east);
+    \draw[line] (at2.west) -- (att.east);
+    \draw[line] (at3.west) -- (att.east);
+    \draw[line] (at4.west) -- (att.east);
+    \draw[line] (at5.west) -- (att.east);
+\end{tikzpicture}%
+}
+\caption{Implemented Relational Entity-Relationship Diagram (MySQL)}
+\label{fig:erd}
+\end{figure}
+
+\subsection{MySQL Table Specifications (\texttt{database/schema.sql})}
+Tables~\ref{tab:schema_admin} through~\ref{tab:schema_attendance} document all columns, data types, keys, and referential constraints created in the \texttt{student\_attendance\_system} MySQL database.
+
+\begin{table}[H]
+\centering
+\caption{Database Schema --- \texttt{Admin} Table}
+\label{tab:schema_admin}
+\small
+\begin{tabular}{Y{3.0cm} Z{2.5cm} Y{8.1cm}}
+\toprule
+\textbf{Column} & \textbf{SQL Type} & \textbf{Constraints and Purpose} \\
+\midrule
+\texttt{Admin\_ID} & \texttt{VARCHAR(30)} & Primary Key (e.g., \texttt{ADM-01}). \\
+\texttt{Name} & \texttt{VARCHAR(100)} & \texttt{NOT NULL}; administrator full name. \\
+\texttt{Username} & \texttt{VARCHAR(60)} & \texttt{UNIQUE NOT NULL}; login identifier. \\
+\texttt{Password} & \texttt{VARCHAR(255)} & \texttt{NOT NULL}; bcrypt hash via PHP \texttt{password\_hash()}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Database Schema --- \texttt{Teacher} Table}
+\label{tab:schema_teacher}
+\small
+\begin{tabular}{Y{3.0cm} Z{2.5cm} Y{8.1cm}}
+\toprule
+\textbf{Column} & \textbf{SQL Type} & \textbf{Constraints and Purpose} \\
+\midrule
+\texttt{Teacher\_ID} & \texttt{VARCHAR(30)} & Primary Key (e.g., \texttt{TCH-CS-01}). \\
+\texttt{Name} & \texttt{VARCHAR(100)} & \texttt{NOT NULL}; faculty member full name. \\
+\texttt{Username} & \texttt{VARCHAR(60)} & \texttt{UNIQUE NOT NULL}; login identifier. \\
+\texttt{Password} & \texttt{VARCHAR(255)} & \texttt{NOT NULL}; bcrypt password hash. \\
+\texttt{Admin\_ID} & \texttt{VARCHAR(30)} & Nullable FK $\rightarrow$ \texttt{Admin} (\texttt{ON DELETE SET NULL}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Database Schema --- \texttt{Student} Table}
+\label{tab:schema_student}
+\small
+\begin{tabular}{Y{3.0cm} Z{2.5cm} Y{8.1cm}}
+\toprule
+\textbf{Column} & \textbf{SQL Type} & \textbf{Constraints and Purpose} \\
+\midrule
+\texttt{Student\_ID} & \texttt{VARCHAR(30)} & Primary Key (e.g., \texttt{PS-251-811-0020}). \\
+\texttt{Roll\_No} & \texttt{VARCHAR(20)} & \texttt{UNIQUE(Roll\_No, Class)}; roll number per semester. \\
+\texttt{Name} & \texttt{VARCHAR(100)} & \texttt{NOT NULL}; student full name. \\
+\texttt{Class} & \texttt{VARCHAR(60)} & Indexed semester/cohort (e.g., \texttt{M.Sc. CS - Sem 1}). \\
+\texttt{Username} & \texttt{VARCHAR(60)} & \texttt{UNIQUE NOT NULL}; login identifier. \\
+\texttt{Password} & \texttt{VARCHAR(255)} & \texttt{NOT NULL}; bcrypt password hash. \\
+\texttt{Admin\_ID} & \texttt{VARCHAR(30)} & Nullable FK $\rightarrow$ \texttt{Admin} (\texttt{ON DELETE SET NULL}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Database Schema --- \texttt{Attendance} Table}
+\label{tab:schema_attendance}
+\small
+\begin{tabular}{Y{3.0cm} Z{2.5cm} Y{8.1cm}}
+\toprule
+\textbf{Column} & \textbf{SQL Type} & \textbf{Constraints and Purpose} \\
+\midrule
+\texttt{Attendance\_ID} & \texttt{INT} & \texttt{PRIMARY KEY AUTO\_INCREMENT}. \\
+\texttt{Student\_ID} & \texttt{VARCHAR(30)} & FK $\rightarrow$ \texttt{Student} (\texttt{ON DELETE RESTRICT}). \\
+\texttt{Teacher\_ID} & \texttt{VARCHAR(30)} & FK $\rightarrow$ \texttt{Teacher} (\texttt{ON DELETE RESTRICT}). \\
+\texttt{Date} & \texttt{DATE} & \texttt{UNIQUE(Student\_ID, Date)}; prevents duplicate daily logs. \\
+\texttt{Status} & \texttt{ENUM} & Strictly \texttt{'Present'} or \texttt{'Absent'}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Initial Seed Dataset}
+Importing \texttt{database/schema.sql} in phpMyAdmin (or executing \texttt{seedDatabase()} in \texttt{database/seed.php}) populates initial departmental sample rows summarized in Table~\ref{tab:seed_summary}. All passwords are pre-hashed cleanly using standard PHP \texttt{password\_hash()}.
+
+\begin{table}[H]
+\centering
+\caption{Seeded Departmental Dataset in \texttt{database/schema.sql}}
+\label{tab:seed_summary}
+\small
+\begin{tabular}{Y{2.8cm} Z{1.8cm} Y{9.0cm}}
+\toprule
+\textbf{Table} & \textbf{Rows} & \textbf{Sample Data Loaded} \\
+\midrule
+\texttt{Admin} & 1 & \texttt{ADM-01} (\textit{Anupam Kakati}, username: \texttt{admin}). \\
+\texttt{Teacher} & 3 & \texttt{TCH-CS-01}--\texttt{TCH-CS-03} (faculty accounts for Sem 1 and Sem 3). \\
+\texttt{Student} & 10 & \texttt{CS-01}--\texttt{CS-05} (\texttt{M.Sc. CS - Sem 1}) and \texttt{CS-06}--\texttt{CS-10} (\texttt{M.Sc. CS - Sem 3}). \\
+\texttt{Attendance} & 20 & Sample entries spanning 2 dates (\texttt{2026-12-14} and \texttt{2026-12-15}) validating foreign keys. \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,57 @@
+%----------------------------------------------------------------------------------------
+%	 PART 2: WEBSITE STACK & ARCHITECTURE
+%----------------------------------------------------------------------------------------
+\section{Part 2: Stack \& Architecture}
+
+\begin{chapter}[Assets/ppt/GAUHATIw]{}{Part 2: Technology Stack}
+  \begin{enumerate}
+    \item Simple HTML, CSS, JavaScript, PHP \& MySQL Architecture
+    \item Clean Folder Layout \& XAMPP Portability
+  \end{enumerate}
+\end{chapter}
+
+\begin{frame}{Classic Web Stack Adopted}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Supervisor Guidance}
+        \begin{itemize}
+          \item Kept architecture direct and transparent without complex bundler frameworks.
+          \item Matched Seminar \# 1 proposal directly: \textbf{HTML, CSS, JS, PHP, and MySQL}.
+          \item Runs cleanly in standard Windows \textbf{XAMPP} (\texttt{htdocs/}).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Implemented Stack}
+        \begin{itemize}
+          \item \textbf{HTML5 \& CSS3:} Semantic markup and clean \texttt{style.css} card layout.
+          \item \textbf{Vanilla JavaScript:} Role tab toggles, signup field switching, client checks (\texttt{main.js}).
+          \item \textbf{PHP 8 (PDO):} Prepared SQL, PHP sessions, and \texttt{password\_hash()}.
+          \item \textbf{MySQL:} \texttt{database/schema.sql} with 4 ERD tables.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Simple Three-Tier Project Structure}
+  \small
+  \begin{itemize}
+    \item Clean folder layout separating presentation, PHP session helpers, and MySQL scripts:
+  \end{itemize}
+  \vspace{0.3em}
+  \centering
+  \resizebox{0.89\linewidth}{!}{%
+  \begin{tikzpicture}[
+      tier/.style={draw=black!75, thick, rectangle, rounded corners=3pt, fill=white, minimum width=13.0cm, minimum height=1.22cm, align=center, font=\small},
+      arrow/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=maincolor}
+  ]
+      \node[tier, fill=sintefbluebg] (t1) at (0, 3.1) {\textbf{1.\ Client Presentation (HTML5 + CSS3 + Vanilla JS)}\\Auth Forms (\texttt{login.php}, \texttt{signup.php}) $\bullet$ Landing Portals (\texttt{admin/}, \texttt{teacher/}, \texttt{student/})};
+      \node[tier] (t2) at (0, 1.25) {\textbf{2.\ Server Logic \& Sessions (PHP 8)}\\Auth Helpers (\texttt{includes/auth.php}) $\bullet$ Layout Partials $\bullet$ Bcrypt \texttt{password\_hash()}};
+      \node[tier, fill=sintefbluebg] (t3) at (0, -0.6) {\textbf{3.\ MySQL Database (PHP PDO + XAMPP)}\\Connection (\texttt{config/db.php}) $\bullet$ 4 Tables (\texttt{Admin}, \texttt{Teacher}, \texttt{Student}, \texttt{Attendance})};
+
+      \draw[arrow] (t1.south) -- node[right, font=\scriptsize] {HTTP GET / POST Forms} (t2.north);
+      \draw[arrow] (t2.south) -- node[right, font=\scriptsize] {Prepared SQL Queries (PDO)} (t3.north);
+  \end{tikzpicture}%
+  }
+\end{frame}
