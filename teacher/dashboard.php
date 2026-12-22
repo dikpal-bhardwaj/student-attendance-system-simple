@@ -85,8 +85,8 @@ require __DIR__ . '/../includes/portal_header.php';
   </div>
   <div class="stat-card">
     <p class="stat-label">Next Module</p>
-    <p class="stat-value">Part 2</p>
-    <p class="stat-detail">Daily Attendance Form (Ongoing)</p>
+    <p class="stat-value">Upcoming</p>
+    <p class="stat-detail">Daily Attendance &amp; Reports</p>
   </div>
 </section>
 
@@ -94,9 +94,9 @@ require __DIR__ . '/../includes/portal_header.php';
   <div class="panel-header">
     <div>
       <h3 class="panel-title">Department Class Student Roster</h3>
-      <p class="panel-subtitle">Preview loaded from database (attendance marking form in progress)</p>
+      <p class="panel-subtitle">Preview loaded from database (attendance marking module upcoming)</p>
     </div>
-    <span class="badge badge-ongoing">Marking Module Ongoing</span>
+    <span class="badge badge-upcoming">Marking Upcoming</span>
   </div>
   <div class="table-wrap">
     <table class="data-table">

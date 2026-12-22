@@ -57,44 +57,44 @@ require __DIR__ . '/../includes/portal_header.php';
 <section class="panel">
   <div class="panel-header">
     <div>
-      <h3 class="panel-title">Project 3-Part Progress Status</h3>
-      <p class="panel-subtitle">Current scope demonstrated at Seminar # 2 (Part 2: Ongoing)</p>
+      <h3 class="panel-title">Project Progress Status</h3>
+      <p class="panel-subtitle">Current scope demonstrated at Seminar # 2 (Completed vs. Upcoming)</p>
     </div>
-    <span class="badge badge-ongoing">Part 2 Ongoing</span>
+    <span class="badge badge-done">Seminar # 2 Base Active</span>
   </div>
   <div class="table-wrap">
     <table class="data-table">
       <thead>
         <tr>
-          <th>Project Part</th>
+          <th>Project Area</th>
           <th>Module / Deliverable</th>
           <th>Status</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Part 1: Planning</td>
+          <td>Planning &amp; Design</td>
           <td>Problem Statement, Literature Review, Use Case, Level 0/1 DFD, ERD</td>
           <td><span class="badge badge-done">Completed</span></td>
         </tr>
         <tr>
-          <td>Part 2: Website Building</td>
+          <td>Database &amp; Seeding</td>
           <td>MySQL 4-Table Schema (Admin, Teacher, Student, Attendance) &amp; Seed Data</td>
           <td><span class="badge badge-done">Completed</span></td>
         </tr>
         <tr>
-          <td>Part 2: Website Building</td>
-          <td>Role-Based Login &amp; Signup Portals (Admin, Teacher, Student)</td>
+          <td>Authentication</td>
+          <td>Role-Based Login, Signup &amp; Session Guards (Admin, Teacher, Student)</td>
           <td><span class="badge badge-done">Completed</span></td>
         </tr>
         <tr>
-          <td>Part 2: Website Building</td>
-          <td>Admin CRUD, Daily Attendance Marking &amp; Percentage Reports UI</td>
-          <td><span class="badge badge-ongoing">In Progress</span></td>
+          <td>Core Website Modules</td>
+          <td>Role Dashboards, Admin CRUD, Daily Attendance Marking &amp; Percentage Reports</td>
+          <td><span class="badge badge-upcoming">Upcoming</span></td>
         </tr>
         <tr>
-          <td>Part 3: Finishing Steps</td>
-          <td>Validation Testing, Print Reports, Documentation &amp; Final Submission</td>
+          <td>Testing &amp; Finalization</td>
+          <td>XAMPP Validation Testing, Print Reports, Documentation &amp; Final Demo</td>
           <td><span class="badge badge-upcoming">Upcoming</span></td>
         </tr>
       </tbody>

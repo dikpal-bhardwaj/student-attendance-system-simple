@@ -2,7 +2,7 @@
 
   <footer class="portal-footer">
     <div class="container">
-      <p>Student Attendance System &middot; Department of Computer Science, Gauhati University &middot; Part 2 Milestone (Ongoing)</p>
+      <p>Student Attendance System &middot; Department of Computer Science, Gauhati University</p>
     </div>
   </footer>
 

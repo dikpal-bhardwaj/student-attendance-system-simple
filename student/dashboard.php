@@ -98,14 +98,14 @@ require __DIR__ . '/../includes/portal_header.php';
 <section class="panel">
   <div class="panel-header">
     <div>
-      <h3 class="panel-title">Implementation Status (Part 2 — Ongoing)</h3>
+      <h3 class="panel-title">Implementation Status</h3>
       <p class="panel-subtitle">Student registration, login, and profile verification are complete</p>
     </div>
-    <span class="badge badge-ongoing">In Progress</span>
+    <span class="badge badge-done">Auth Complete</span>
   </div>
   <div class="panel-body">
     <p style="margin: 0; font-size: 14px; color: var(--text-muted);">
-      Your Student account is active in the database. Full date-wise attendance history, automatic shortage alerts (&lt; 75%), and printable attendance reports will be completed in the remaining steps of Part 2 and Part 3.
+      Your Student account is active in the database. Full date-wise attendance history, automatic shortage alerts (&lt; 75%), and printable attendance reports will be completed in upcoming development stages.
     </p>
   </div>
 </section>
