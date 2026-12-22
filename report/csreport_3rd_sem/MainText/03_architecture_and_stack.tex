@@ -1,11 +1,11 @@
-\section{Part 2 Implementation: Technology Stack and Simple Architecture}
+\section{Implementation: Technology Stack and Simple Architecture}
 
 \subsection{Alignment with Seminar \# 1 Technology Stack}
-In Seminar \# 1, a straightforward web stack built on \textbf{HTML, CSS, JavaScript, PHP, and MySQL} was proposed. Following project review feedback to prioritize clarity, ease of explanation, and direct XAMPP execution without heavyweight build toolchains or framework abstractions, Part 2 implements this classic web architecture cleanly (Table~\ref{tab:stack}) \cite{mdndocs, phpdocs, mysqldocs}.
+In Seminar \# 1, a straightforward web stack built on \textbf{HTML, CSS, JavaScript, PHP, and MySQL} was proposed. Following project review feedback to prioritize clarity, ease of explanation, and direct XAMPP execution without heavyweight build toolchains or framework abstractions, this classic web architecture has been implemented cleanly (Table~\ref{tab:stack}) \cite{mdndocs, phpdocs, mysqldocs}.
 
 \begin{table}[H]
 \centering
-\caption{Technology Stack Implemented in Part 2 (Website Building)}
+\caption{Technology Stack Implemented in the Web Portal}
 \label{tab:stack}
 \small
 \begin{tabular}{Y{2.5cm} Y{4.4cm} Y{6.7cm}}
@@ -45,6 +45,6 @@ Every file in the rebuilt project serves a single, transparent responsibility (F
     \draw[arrow] (t2.south) -- node[right, font=\scriptsize] {Parameterized PDO SQL Statements} (t3.north);
 \end{tikzpicture}%
 }
-\caption{Simplified Three-Tier Web Architecture Implemented in Part 2}
+\caption{Simplified Three-Tier Web Architecture Implemented}
 \label{fig:arch}
 \end{figure}

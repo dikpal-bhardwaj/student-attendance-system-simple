@@ -1,38 +1,38 @@
-\section{Remaining Part 2 Modules, Part 3 Plan, and Summary}
+\section{Upcoming Website Modules, Verification, and Summary}
 
-\subsection{Remaining Modules in Part 2 (Website Building --- Ongoing)}
-Because Part 2 encompasses full website construction, the following application modules from the Level 1 DFD remain to be completed on top of the active database and authentication base:
+\subsection{Upcoming Functional Website Modules}
+Building directly on the completed relational database and authentication foundation, the following application modules from the Level 1 DFD remain \textbf{upcoming}:
 \begin{enumerate}
     \item \textbf{Manage Students \& Teachers Pages (Process \texttt{2.0}):} Clean Admin PHP forms to add, update, and delete student and teacher records directly from the portal UI.
     \item \textbf{Mark Daily Attendance Module (Process \texttt{3.0}):} Faculty/Admin form to select a \texttt{Class} and \texttt{Date}, load the ordered student roster, and save \texttt{Present} / \texttt{Absent} marks into the \texttt{Attendance} MySQL table.
-    \item \textbf{Attendance Percentage \& Reports Module (Process \texttt{4.0}):} PHP queries computing total classes held, present count, overall percentage, and $< 75\%$ shortage indicators for Admin, Teacher, and Student views.
+    \item \textbf{Attendance Percentage \& Reports Module (Process \texttt{4.0}):} PHP queries computing total classes held, present count, overall percentage, and $< 75\%$ shortage indicators across Admin, Teacher, and Student views.
 \end{enumerate}
 
-\subsection{Upcoming Part 3: Finishing Steps}
-Once all remaining Part 2 modules are built, \textbf{Part 3 (Finishing Steps)} will cover:
+\subsection{Upcoming Testing, Polish, and Finalization}
+After the remaining website modules are completed, the following verification and delivery tasks are scheduled as \textbf{upcoming}:
 \begin{itemize}
-    \item Thorough end-to-end validation testing across all roles (\textbf{Admin}, \textbf{Teacher}, and \textbf{Student}) on a full XAMPP installation.
-    \item UI layout polish, clean print styling for attendance sheets, and user documentation.
+    \item Thorough end-to-end validation testing across all roles (\textbf{Admin}, \textbf{Teacher}, and \textbf{Student}) on a standard XAMPP installation.
+    \item UI layout polish, clean print styling for formal department attendance registers, and user setup documentation.
     \item Compilation of the final Project Report and live final seminar demonstration.
 \end{itemize}
 
 \subsection{Seminar \# 2 Progress Checklist}
-Table~\ref{tab:checklist} summarizes the verified status of the entire project at Seminar \# 2.
+Table~\ref{tab:checklist} summarizes all completed work and upcoming deliverables at Seminar \# 2.
 
 \begin{table}[H]
 \centering
-\caption{Three-Part Milestone Checklist at Seminar \# 2}
+\caption{Project Progress Checklist at Seminar \# 2}
 \label{tab:checklist}
 \small
 \begin{tabular}{Y{4.2cm} Y{6.6cm} Z{2.8cm}}
 \toprule
-\textbf{Project Part / Component} & \textbf{Current Artifact / Evidence} & \textbf{Status} \\
+\textbf{Project Module / Task} & \textbf{Current Artifact / Scope} & \textbf{Status} \\
 \midrule
-Part 1: Planning & Literature review, Use Case, Level 0/1 DFD, ERD & Completed \\
-Part 2: Database Design & 4-table MySQL schema (\texttt{schema.sql}) \& seed records & Completed \\
-Part 2: Auth Portals & HTML/CSS/JS/PHP Login \& Signup (all 3 roles) + dashboards & Completed \\
-Part 2: Core Modules & Admin CRUD, daily marking UI, and percentage reports & In Progress \\
-Part 3: Finishing Steps & XAMPP QA testing, report print polish, final submission & Upcoming \\
+Planning \& Conceptual Design & Literature review, Use Case, Level 0/1 DFD, ERD & Completed \\
+Database Schema \& Seeding & 4-table MySQL schema (\texttt{schema.sql}) \& seed records & Completed \\
+Authentication \& Role Portals & HTML/CSS/JS/PHP Login \& Signup (all 3 roles) + dashboards & Completed \\
+Core Attendance Modules & Admin CRUD, daily marking UI, and percentage reports & Upcoming \\
+Testing \& Finalization & XAMPP QA testing, report print polish, final submission & Upcoming \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -56,7 +56,7 @@
       }
 
       {\large Report of Seminar \# 2} \\[0.2em]
-      {\small \textit{3rd Semester Progress Update (Part 2 of 3)}} \\[0.75em]
+      {\small \textit{3rd Semester Progress Update}} \\[0.75em]
 
       \hrule height 1.0pt
       \vspace{0.45em}

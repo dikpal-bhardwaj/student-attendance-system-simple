@@ -1,20 +1,20 @@
 %----------------------------------------------------------------------------------------
-%	 PART 1: PLANNING & RECAP
+%	 PLANNING & CONCEPTUAL RECAP
 %----------------------------------------------------------------------------------------
-\section{Part 1: Planning \& Recap}
+\section{Planning \& Recap}
 
-\begin{chapter}[Assets/ppt/GAUHATIw]{}{Part 1: Planning \& Recap}
+\begin{chapter}[Assets/ppt/GAUHATIw]{}{Planning \& Conceptual Recap}
   \begin{enumerate}
-    \item Three-Part Project Division (Planning, Website Building, Finishing)
+    \item Development Progress Overview (Completed vs.\ Upcoming)
     \item Problem Statement, Literature \& Use Case Model
     \item Level 0 Context \& Connected Level 1 Data Flow Diagrams
   \end{enumerate}
 \end{chapter}
 
-\begin{frame}{Three-Part Project Planning Roadmap}
+\begin{frame}{Project Progress Roadmap}
   \small
   \begin{itemize}
-    \item Following supervisor guidance, the project lifecycle is organized into \textbf{three simple, progressive parts}:
+    \item Following supervisor guidance, the system progresses cleanly from completed conceptual design and website foundations to upcoming functional modules:
   \end{itemize}
   \vspace{0.45em}
   \centering
@@ -25,9 +25,9 @@
       planned/.style={draw=sintefslate, dashed, rectangle, rounded corners=3pt, fill=sintefbg, minimum width=4.3cm, minimum height=2.55cm, align=center, font=\scriptsize},
       arr/.style={-{Stealth[length=2.3mm]}, thick, draw=maincolor}
   ]
-      \node[done] (p1) at (0, 0) {\textbf{PART 1: Planning}\\[2pt]\textit{[Completed]}\\[3pt]1st Seminar PPT \& Report\\Use Case, DFDs, ERD,\\Proposed Stack};
-      \node[active] (p2) at (5.3, 0) {\textbf{PART 2: Website Building}\\[2pt]\textit{[Ongoing --- This Seminar]}\\[3pt]MySQL Schema \& Seed Done;\\Login/Signup (3 Roles) Done;\\Marking \& Reports Remaining};
-      \node[planned] (p3) at (10.6, 0) {\textbf{PART 3: Finishing Steps}\\[2pt]\textit{[Upcoming]}\\[3pt]Final Testing, XAMPP QA,\\Print Report Polish,\\Final Report \& Demo};
+      \node[done] (p1) at (0, 0) {\textbf{Planning \& Design}\\[2pt]\textit{[Completed --- Seminar \# 1]}\\[3pt]1st Seminar PPT \& Report\\Use Case, DFDs, ERD,\\Proposed Web Stack};
+      \node[active] (p2) at (5.3, 0) {\textbf{Database \& Auth Portals}\\[2pt]\textit{[Completed in Seminar \# 2]}\\[3pt]MySQL Schema \& Seed Done;\\Login/Signup (3 Roles) Done;\\Initial Dashboards Live};
+      \node[planned] (p3) at (10.6, 0) {\textbf{Remaining Modules \& QA}\\[2pt]\textit{[Upcoming]}\\[3pt]User CRUD, Daily Marking UI,\\Percentage Reports, XAMPP QA,\\Final Report \& Demo};
 
       \draw[arr] (p1.east) -- (p2.west);
       \draw[arr] (p2.east) -- (p3.west);
@@ -35,14 +35,14 @@
   }
   \vspace{0.45em}
   \begin{itemize}
-    \item \textbf{Seminar \# 2 Focus:} Demonstrates completed database and authentication portals under \textbf{Part 2 (Ongoing)}.
+    \item \textbf{Seminar \# 2 Focus:} Demonstrates the completed MySQL database and role-based authentication portals while outlining upcoming modules.
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Part 1 Recap: Problem \& Use Cases}
+\begin{frame}{Planning Recap: Problem \& Use Cases}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.44\textwidth}
-      \textbf{\color{maincolor}Key Findings from Part 1}
+      \textbf{\color{maincolor}Key Findings from Planning}
       \vspace{0.3em}
       \small
       \begin{itemize}
@@ -90,10 +90,10 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Part 1 Recap: Context \& Level 1 DFDs}
+\begin{frame}{Planning Recap: Context \& Level 1 DFDs}
   \small
   \begin{itemize}
-    \item \textbf{Part 2 Implementation Bridge:} Creates data stores \texttt{D1}--\texttt{D3} and completes \textbf{Process 1.0 (Login \& Signup)}.
+    \item \textbf{Implementation Bridge:} Deploys data stores \texttt{D1}--\texttt{D3} and completes \textbf{Process 1.0 (Login \& Signup)}, while Processes \texttt{2.0}--\texttt{4.0} are upcoming.
   \end{itemize}
   \vspace{0.15em}
   \begin{columns}[c,onlytextwidth]

@@ -1,4 +1,4 @@
-\section{Part 2 Implementation: Relational Database Design and Seeding}
+\section{Implementation: Relational Database Design and Seeding}
 
 \subsection{Entity-Relationship Model Realization}
 The conceptual Entity-Relationship Diagram from Seminar \# 1 has been translated into SQL DDL inside \texttt{database/schema.sql} (Figure~\ref{fig:erd}) \cite{mysqldocs}. One \textbf{Admin} oversees multiple \textbf{Teachers} and multiple \textbf{Students} ($1:N$, modeled via nullable foreign keys with \texttt{ON DELETE SET NULL}); one \textbf{Teacher} records multiple \textbf{Attendance} rows ($1:N$); and one \textbf{Student} holds multiple daily \textbf{Attendance} rows ($1:N$).
