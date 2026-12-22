@@ -8,15 +8,14 @@ A straightforward web application built with **HTML5, CSS3, Vanilla JavaScript, 
 
 ---
 
-## Project Structure & 3-Part Plan
+## Project Scope (Completed vs. Upcoming)
 
-1. **Part 1: Planning — Completed**
-   - Problem statement, literature context, Use Case Diagram, Level 0 & Level 1 Data Flow Diagrams (DFD), and Entity-Relationship Diagram (ERD).
-2. **Part 2: Website Building (Database, Auth & Core Portal) — Ongoing**
-   - **Completed:** 4-table MySQL database (`Admin`, `Teacher`, `Student`, `Attendance` in `database/schema.sql`), sample seed records, role-based **Login** (`login.php`), role-based **Signup** (`signup.php`) for Admin, Teacher, and Student, PHP session protection (`includes/auth.php`), and initial role overview portals (`admin/dashboard.php`, `teacher/dashboard.php`, `student/dashboard.php`).
-   - **In Progress:** Student/Teacher CRUD management, daily attendance marking, and attendance percentage report pages.
-3. **Part 3: Finishing Steps — Upcoming**
-   - End-to-end validation testing, printable reports, XAMPP deployment checks, and final documentation.
+1. **Planning & Conceptual Design — Completed (Seminar # 1)**
+   - Problem statement, literature review, Use Case Diagram, Level 0 & Level 1 Data Flow Diagrams (DFD), and Entity-Relationship Diagram (ERD).
+2. **Database, Authentication & Base Setup — Completed (Seminar # 2)**
+   - 4-table MySQL database (`Admin`, `Teacher`, `Student`, `Attendance` in `database/schema.sql`), sample seed records, role-based **Login** (`login.php`), role-based **Signup** (`signup.php`) for Admin, Teacher, and Student, PHP session protection (`includes/auth.php`), and initial role overview portals (`admin/dashboard.php`, `teacher/dashboard.php`, `student/dashboard.php`).
+3. **Remaining Website Modules & Finalization — Upcoming**
+   - Role dashboards polish, Student/Teacher CRUD management, daily attendance marking, automated percentage & `< 75%` shortage report pages, end-to-end XAMPP validation testing, printable attendance registers, and final documentation.
 
 ---
 
