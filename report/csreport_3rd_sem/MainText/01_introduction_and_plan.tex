@@ -18,8 +18,8 @@ In accordance with departmental feedback to keep the website implementation dire
     arr/.style={-{Stealth[length=2.3mm]}, thick, draw=blue!55!black}
 ]
     \node[done] (p1) at (0, 0) {\textbf{Planning \& Design}\\[2pt]\textit{[Completed --- Seminar \# 1]}\\[3pt]Problem Study, Literature,\\Use Case, DFDs, ERD,\\Proposed Web Stack};
-    \node[active] (p2) at (5.35, 0) {\textbf{Database \& Auth Portals}\\[2pt]\textit{[Completed in Seminar \# 2]}\\[3pt]MySQL Schema \& Seed Data;\\HTML/CSS/JS/PHP Architecture;\\Login, Signup \& Role Dashboards};
-    \node[planned] (p3) at (10.7, 0) {\textbf{Core Modules \& Finalization}\\[2pt]\textit{[Upcoming]}\\[3pt]User CRUD, Daily Marking UI,\\Percentage Reports ($< 75\%$),\\XAMPP QA, Final Report \& Demo};
+    \node[active] (p2) at (5.35, 0) {\textbf{Database \& Authentication}\\[2pt]\textit{[Completed in Seminar \# 2]}\\[3pt]MySQL Schema \& Seed Data;\\HTML/CSS/JS/PHP Architecture;\\Login, Signup \& Session Auth};
+    \node[planned] (p3) at (10.7, 0) {\textbf{Dashboards, Modules \& QA}\\[2pt]\textit{[Upcoming]}\\[3pt]Role Dashboards, User CRUD,\\Daily Marking \& Reports ($< 75\%$),\\XAMPP QA, Final Report \& Demo};
 
     \draw[arr] (p1.east) -- (p2.west);
     \draw[arr] (p2.east) -- (p3.west);
@@ -42,9 +42,9 @@ Planning \& Conceptual Design & Problem statement, objectives, literature survey
 \addlinespace
 Database Schema \& Seeding & 4-table MySQL schema (\texttt{Admin}, \texttt{Teacher}, \texttt{Student}, \texttt{Attendance}) and realistic departmental sample data. & Completed \\
 \addlinespace
-Authentication \& Role Portals & HTML5/CSS3/JS/PHP role-based Login, Signup, hashed passwords, PHP session guards, and initial role dashboards. & Completed \\
+Authentication Module & HTML5/CSS3/JS/PHP role-based Login, Signup, hashed passwords, and PHP session management. & Completed \\
 \addlinespace
-Attendance Modules \& Finalization & Admin Student/Teacher CRUD, daily attendance marking, automated percentage/$< 75\%$ reporting, print polish, XAMPP testing, and final demo. & Upcoming \\
+Dashboards, Core Modules \& Finalization & Admin, Teacher, and Student dashboards; Student/Teacher CRUD; daily attendance marking; automated percentage/$< 75\%$ reporting; print polish; XAMPP testing; and final demo. & Upcoming \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -54,5 +54,5 @@ On top of the completed Seminar \# 1 planning and diagram models, website constr
 \begin{enumerate}
     \item Creating the relational database schema (\texttt{Admin}, \texttt{Teacher}, \texttt{Student}, \texttt{Attendance}) and seed dataset in \texttt{database/schema.sql}.
     \item Implementing clean, dependency-free frontend pages in semantic \textbf{HTML5}, \textbf{CSS3}, and \textbf{Vanilla JavaScript} backed by \textbf{PHP 8 PDO}.
-    \item Building full \textbf{Login} and \textbf{Signup} workflows for every user role (\textbf{Admin}, \textbf{Teacher}, and \textbf{Student}) using PHP \texttt{password\_hash()} security and session-based portal isolation.
+    \item Building full \textbf{Login} and \textbf{Signup} workflows for every user role (\textbf{Admin}, \textbf{Teacher}, and \textbf{Student}) using PHP \texttt{password\_hash()} security and session authentication.
 \end{enumerate}

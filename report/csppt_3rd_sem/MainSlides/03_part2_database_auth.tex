@@ -1,13 +1,13 @@
 %----------------------------------------------------------------------------------------
-%	 DATABASE, AUTH & PORTAL PREVIEWS
+%	 DATABASE & AUTHENTICATION
 %----------------------------------------------------------------------------------------
-\section{Database, Auth \& Portals}
+\section{Database \& Authentication}
 
-\begin{chapter}[Assets/ppt/GAUHATIw]{}{Database, Auth \& Portals}
+\begin{chapter}[Assets/ppt/GAUHATIw]{}{Database \& Authentication}
   \begin{enumerate}
     \item Four-Entity MySQL ERD Schema \& Initial Seeding
     \item Login \& Signup Modules (Admin, Teacher, Student)
-    \item Live Screenshots of Completed Auth \& Role Portals
+    \item Live Screenshots of Completed Login \& Signup Pages
   \end{enumerate}
 \end{chapter}
 
@@ -102,7 +102,7 @@
           \item Self-registration for \textbf{Admin}, \textbf{Teacher}, and \textbf{Student}.
           \item Vanilla JS dynamically adapts ID hints and shows \texttt{Roll\_No} / \texttt{Class} for Students.
           \item Enforces unique IDs, usernames, and \texttt{(Roll\_No, Class)}.
-          \item \texttt{requireRole()} isolates all three dashboards via PHP sessions.
+          \item \texttt{requireRole()} session guard ready for upcoming role dashboards.
         \end{itemize}
       \end{block}
     \end{column}
@@ -120,26 +120,6 @@
       \centering
       \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{Assets/images/02-signup.png}\\[0.2em]
       {\scriptsize\textit{Signup Page (\texttt{signup.php}) --- Role-Adaptive Fields}}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{Live Screenshots: Role Portals}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      \centering
-      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{Assets/images/03-admin-dashboard.png}\\[0.2em]
-      {\scriptsize\textit{Admin Portal (\texttt{admin/dashboard.php})}}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \centering
-      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{Assets/images/04-teacher-dashboard.png}\\[0.2em]
-      {\scriptsize\textit{Faculty Portal (\texttt{teacher/dashboard.php})}}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \centering
-      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{Assets/images/05-student-dashboard.png}\\[0.2em]
-      {\scriptsize\textit{Student Portal (\texttt{student/dashboard.php})}}
     \end{column}
   \end{columns}
 \end{frame}

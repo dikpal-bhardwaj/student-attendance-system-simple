@@ -1,8 +1,9 @@
 \section{Upcoming Website Modules, Verification, and Summary}
 
 \subsection{Upcoming Functional Website Modules}
-Building directly on the completed relational database and authentication foundation, the following application modules from the Level 1 DFD remain \textbf{upcoming}:
+Building directly on the completed relational database and authentication foundation, the following application modules remain \textbf{upcoming}:
 \begin{enumerate}
+    \item \textbf{Role-Specific Dashboards (Admin, Teacher, Student):} Dedicated overview pages under \texttt{admin/}, \texttt{teacher/}, and \texttt{student/} guarded by PHP session role checks.
     \item \textbf{Manage Students \& Teachers Pages (Process \texttt{2.0}):} Clean Admin PHP forms to add, update, and delete student and teacher records directly from the portal UI.
     \item \textbf{Mark Daily Attendance Module (Process \texttt{3.0}):} Faculty/Admin form to select a \texttt{Class} and \texttt{Date}, load the ordered student roster, and save \texttt{Present} / \texttt{Absent} marks into the \texttt{Attendance} MySQL table.
     \item \textbf{Attendance Percentage \& Reports Module (Process \texttt{4.0}):} PHP queries computing total classes held, present count, overall percentage, and $< 75\%$ shortage indicators across Admin, Teacher, and Student views.
@@ -30,8 +31,8 @@ Table~\ref{tab:checklist} summarizes all completed work and upcoming deliverable
 \midrule
 Planning \& Conceptual Design & Literature review, Use Case, Level 0/1 DFD, ERD & Completed \\
 Database Schema \& Seeding & 4-table MySQL schema (\texttt{schema.sql}) \& seed records & Completed \\
-Authentication \& Role Portals & HTML/CSS/JS/PHP Login \& Signup (all 3 roles) + dashboards & Completed \\
-Core Attendance Modules & Admin CRUD, daily marking UI, and percentage reports & Upcoming \\
+Authentication Modules & HTML/CSS/JS/PHP Login, Signup \& Logout (all 3 roles) & Completed \\
+Dashboards \& Core Modules & Role dashboards, Admin CRUD, daily marking UI, and percentage reports & Upcoming \\
 Testing \& Finalization & XAMPP QA testing, report print polish, final submission & Upcoming \\
 \bottomrule
 \end{tabular}
