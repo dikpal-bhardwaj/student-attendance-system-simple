@@ -1,0 +1,50 @@
+\section{Part 2 Implementation: Technology Stack and Simple Architecture}
+
+\subsection{Alignment with Seminar \# 1 Technology Stack}
+In Seminar \# 1, a straightforward web stack built on \textbf{HTML, CSS, JavaScript, PHP, and MySQL} was proposed. Following project review feedback to prioritize clarity, ease of explanation, and direct XAMPP execution without heavyweight build toolchains or framework abstractions, Part 2 implements this classic web architecture cleanly (Table~\ref{tab:stack}) \cite{mdndocs, phpdocs, mysqldocs}.
+
+\begin{table}[H]
+\centering
+\caption{Technology Stack Implemented in Part 2 (Website Building)}
+\label{tab:stack}
+\small
+\begin{tabular}{Y{2.5cm} Y{4.4cm} Y{6.7cm}}
+\toprule
+\textbf{Layer} & \textbf{Technology Used} & \textbf{Role in the Project} \\
+\midrule
+Markup & HTML5 (Semantic) & Page structure for login, signup, and role portals \cite{mdndocs}. \\
+Styling & CSS3 (\texttt{assets/css/style.css}) & Clean academic cards, responsive tables, badges, and forms \cite{mdndocs}. \\
+Client Logic & Vanilla JS (\texttt{assets/js/main.js}) & Role tab switching, conditional signup inputs, password visibility toggles, and client validation \cite{mdndocs}. \\
+Server Backend & PHP 8 (\texttt{includes/}, \texttt{*.php}) & Prepared SQL queries, session cookies, and role access control \cite{phpdocs}. \\
+Database & MySQL (\texttt{database/schema.sql}) & Relational persistence for \texttt{Admin}, \texttt{Teacher}, \texttt{Student}, and \texttt{Attendance} tables via PHP \texttt{PDO} \cite{mysqldocs}. \\
+Local Stack & XAMPP (Apache + MySQL) & Standard Windows localhost hosting (plus optional \texttt{DB\_DRIVER=sqlite} preview without XAMPP). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Clean Layered Folder Organization}
+Every file in the rebuilt project serves a single, transparent responsibility (Figure~\ref{fig:arch}):
+\begin{itemize}
+    \item \textbf{Frontend Layer (\texttt{*.php}, \texttt{assets/}):} Renders clean HTML5 markup styled with a single stylesheet (\texttt{assets/css/style.css}) and enhanced with plain Vanilla JavaScript (\texttt{assets/js/main.js})---zero build steps or Node bundlers required.
+    \item \textbf{Shared Auth \& Layout Helpers (\texttt{includes/}, \texttt{config/}):} Centralizes PDO connection setup (\texttt{config/db.php}), session management and strict role enforcement (\texttt{includes/auth.php}), and reusable header/footer partials (\texttt{portal\_header.php}, \texttt{portal\_footer.php}).
+    \item \textbf{Database Layer (\texttt{database/}):} Stores the authoritative MySQL DDL and initial seed rows in \texttt{database/schema.sql} alongside an idempotent PHP seed script (\texttt{database/seed.php}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    tier/.style={draw=black!75, thick, rectangle, rounded corners=3pt, fill=white, minimum width=12.6cm, minimum height=1.35cm, align=center, font=\small},
+    arrow/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, draw=blue!55!black}
+]
+    \node[tier, fill=blue!4] (t1) at (0, 3.6) {\textbf{1.\ Client Presentation Layer (HTML5 + CSS3 + Vanilla JS)}\\Role Auth Forms (\texttt{login.php}, \texttt{signup.php}) $\bullet$ Landing Portals (\texttt{admin/}, \texttt{teacher/}, \texttt{student/})};
+    \node[tier] (t2) at (0, 1.5) {\textbf{2.\ Server Processing \& Security Layer (PHP 8 + PDO + Sessions)}\\Session RBAC Guards (\texttt{includes/auth.php}) $\bullet$ Bcrypt Hashing $\bullet$ Input Validation};
+    \node[tier, fill=blue!4] (t3) at (0, -0.6) {\textbf{3.\ Relational Database Layer (MySQL / XAMPP via PHP PDO)}\\Connection Helper (\texttt{config/db.php}) $\bullet$ 4 ERD Tables (\texttt{Admin}, \texttt{Teacher}, \texttt{Student}, \texttt{Attendance})};
+
+    \draw[arrow] (t1.south) -- node[right, font=\scriptsize] {HTTP GET / POST Form Submissions} (t2.north);
+    \draw[arrow] (t2.south) -- node[right, font=\scriptsize] {Parameterized PDO SQL Statements} (t3.north);
+\end{tikzpicture}%
+}
+\caption{Simplified Three-Tier Web Architecture Implemented in Part 2}
+\label{fig:arch}
+\end{figure}

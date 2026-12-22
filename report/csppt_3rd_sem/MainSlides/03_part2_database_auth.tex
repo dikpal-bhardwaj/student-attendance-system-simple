@@ -1,0 +1,145 @@
+%----------------------------------------------------------------------------------------
+%	 PART 2: DATABASE, AUTH & PORTAL PREVIEWS
+%----------------------------------------------------------------------------------------
+\section{Part 2: Database, Auth \& Portals}
+
+\begin{chapter}[Assets/ppt/GAUHATIw]{}{Part 2: Database \& Auth}
+  \begin{enumerate}
+    \item Four-Entity MySQL ERD Schema \& Initial Seeding
+    \item Login \& Signup Modules (Admin, Teacher, Student)
+    \item Live Screenshots of Completed Auth \& Role Portals
+  \end{enumerate}
+\end{chapter}
+
+\begin{frame}{MySQL Relational Database (ERD)}
+  \small
+  \begin{itemize}
+    \item Deployed all four Seminar \# 1 ERD entities and constraints in \texttt{database/schema.sql}.
+  \end{itemize}
+  \vspace{0.1em}
+  \centering
+  \resizebox{0.85\linewidth}{!}{%
+  \begin{tikzpicture}[
+      entity/.style={draw=black!80, thick, rectangle, fill=sintefbluebg, minimum width=2.7cm, minimum height=0.88cm, font=\small\bfseries, align=center},
+      rel/.style={draw=maincolor, thick, diamond, aspect=1.7, fill=white, minimum width=2.0cm, font=\scriptsize\bfseries, align=center},
+      attr/.style={draw=black!60, ellipse, fill=white, font=\scriptsize, inner sep=2pt, minimum width=1.85cm},
+      line/.style={draw=black!65, thick}
+  ]
+      \node[entity] (admin) at (-4.4, 2.3) {ADMIN};
+      \node[entity] (teacher) at (4.4, 2.3) {TEACHER};
+      \node[entity] (student) at (-4.4, -1.8) {STUDENT};
+      \node[entity] (att) at (4.4, -1.8) {ATTENDANCE};
+
+      \node[rel] (r1) at (0, 2.3) {MANAGES};
+      \node[rel] (r2) at (-4.4, 0.25) {MANAGES};
+      \node[rel] (r3) at (4.4, 0.25) {MARKS};
+      \node[rel] (r4) at (0, -1.8) {HAS};
+
+      \draw[line] (admin.east) -- node[above, font=\scriptsize\bfseries, pos=0.35] {1} (r1.west);
+      \draw[line] (r1.east) -- node[above, font=\scriptsize\bfseries, pos=0.65] {N} (teacher.west);
+      \draw[line] (admin.south) -- node[left, font=\scriptsize\bfseries, pos=0.35] {1} (r2.north);
+      \draw[line] (r2.south) -- node[left, font=\scriptsize\bfseries, pos=0.65] {N} (student.north);
+      \draw[line] (teacher.south) -- node[right, font=\scriptsize\bfseries, pos=0.35] {1} (r3.north);
+      \draw[line] (r3.south) -- node[right, font=\scriptsize\bfseries, pos=0.65] {N} (att.north);
+      \draw[line] (student.east) -- node[above, font=\scriptsize\bfseries, pos=0.35] {1} (r4.west);
+      \draw[line] (r4.east) -- node[above, font=\scriptsize\bfseries, pos=0.65] {N} (att.west);
+
+      \node[attr] (a1) at (-8.0, 3.2) {\underline{Admin\_ID}};
+      \node[attr] (a2) at (-8.0, 2.55) {Name};
+      \node[attr] (a3) at (-8.0, 1.9) {Username};
+      \node[attr] (a4) at (-8.0, 1.25) {Password};
+      \draw[line] (a1.east) -- (admin.west); \draw[line] (a2.east) -- (admin.west);
+      \draw[line] (a3.east) -- (admin.west); \draw[line] (a4.east) -- (admin.west);
+
+      \node[attr] (t1) at (8.2, 3.45) {\underline{Teacher\_ID}};
+      \node[attr] (t2) at (8.2, 2.8) {Name};
+      \node[attr] (t3) at (8.2, 2.15) {Username};
+      \node[attr] (t4) at (8.2, 1.5) {Password};
+      \node[attr] (t5) at (8.2, 0.85) {Admin\_ID (FK)};
+      \draw[line] (t1.west) -- (teacher.east); \draw[line] (t2.west) -- (teacher.east);
+      \draw[line] (t3.west) -- (teacher.east); \draw[line] (t4.west) -- (teacher.east);
+      \draw[line] (t5.west) -- (teacher.east);
+
+      \node[attr] (s1) at (-8.0, -0.3) {\underline{Student\_ID}};
+      \node[attr] (s2) at (-8.0, -0.9) {Roll\_No};
+      \node[attr] (s3) at (-8.0, -1.5) {Name};
+      \node[attr] (s4) at (-8.0, -2.1) {Class};
+      \node[attr] (s5) at (-8.0, -2.7) {Username};
+      \node[attr] (s6) at (-8.0, -3.3) {Password};
+      \node[attr] (s7) at (-4.4, -3.3) {Admin\_ID (FK)};
+      \draw[line] (s1.east) -- (student.west); \draw[line] (s2.east) -- (student.west);
+      \draw[line] (s3.east) -- (student.west); \draw[line] (s4.east) -- (student.west);
+      \draw[line] (s5.east) -- (student.west); \draw[line] (s6.east) -- (student.west);
+      \draw[line] (s7.north) -- (student.south);
+
+      \node[attr] (at1) at (8.3, -0.5) {\underline{Attendance\_ID}};
+      \node[attr] (at2) at (8.3, -1.15) {Student\_ID (FK)};
+      \node[attr] (at3) at (8.3, -1.8) {Teacher\_ID (FK)};
+      \node[attr] (at4) at (8.3, -2.45) {Date};
+      \node[attr] (at5) at (8.3, -3.1) {Status};
+      \draw[line] (at1.west) -- (att.east); \draw[line] (at2.west) -- (att.east);
+      \draw[line] (at3.west) -- (att.east); \draw[line] (at4.west) -- (att.east);
+      \draw[line] (at5.west) -- (att.east);
+  \end{tikzpicture}%
+  }
+\end{frame}
+
+\begin{frame}{Login \& Signup for All Three Roles}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Role-Based Login (\texttt{login.php})}
+        \begin{itemize}
+          \item Role tabs for \textbf{Admin}, \textbf{Teacher}, and \textbf{Student}.
+          \item Parameterized PDO lookup by \texttt{Username}.
+          \item Verifies bcrypt passwords with \texttt{password\_verify()}.
+          \item Vanilla JS password toggle and demo quick-fill buttons.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Role-Based Signup (\texttt{signup.php})}
+        \begin{itemize}
+          \item Self-registration for \textbf{Admin}, \textbf{Teacher}, and \textbf{Student}.
+          \item Vanilla JS dynamically adapts ID hints and shows \texttt{Roll\_No} / \texttt{Class} for Students.
+          \item Enforces unique IDs, usernames, and \texttt{(Roll\_No, Class)}.
+          \item \texttt{requireRole()} isolates all three dashboards via PHP sessions.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Part 2 Screenshots: Login \& Signup}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{Assets/images/01-login.png}\\[0.2em]
+      {\scriptsize\textit{Login Page (\texttt{login.php}) --- Admin, Teacher, Student}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{Assets/images/02-signup.png}\\[0.2em]
+      {\scriptsize\textit{Signup Page (\texttt{signup.php}) --- Role-Adaptive Fields}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Part 2 Screenshots: Role Portals}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{Assets/images/03-admin-dashboard.png}\\[0.2em]
+      {\scriptsize\textit{Admin Portal (\texttt{admin/dashboard.php})}}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{Assets/images/04-teacher-dashboard.png}\\[0.2em]
+      {\scriptsize\textit{Faculty Portal (\texttt{teacher/dashboard.php})}}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \includegraphics[width=\textwidth,height=0.64\textheight,keepaspectratio]{Assets/images/05-student-dashboard.png}\\[0.2em]
+      {\scriptsize\textit{Student Portal (\texttt{student/dashboard.php})}}
+    \end{column}
+  \end{columns}
+\end{frame}

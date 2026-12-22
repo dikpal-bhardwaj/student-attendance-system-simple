@@ -1,0 +1,135 @@
+\section{Recap of Part 1: Planning and Conceptual Design}
+
+\subsection{Literature Context}
+Literature reviewed during Part 1 established clear design guidelines for lightweight institutional attendance applications:
+\begin{itemize}
+    \item \textbf{Jadhav et al.\ (2025)} demonstrated how digital attendance systems built with structured web roles and database persistence reduce manual clerical errors \cite{jadhav2025}.
+    \item \textbf{Kumawat et al.\ (2024)} structured web attendance portals around three clear roles---Administrators, Teachers, and Students---separating user management, attendance recording, and personal summary tracking \cite{kumawat2024}.
+    \item \textbf{Al-Dabbagh} compared manual paper registers with digital web portals, emphasizing that simple software-only workflows achieve accurate percentage tracking without dedicated biometric hardware costs \cite{aldabbagh}.
+\end{itemize}
+
+\subsection{Conceptual System Models (Use Case and DFDs)}
+The requirement diagrams designed during \textbf{Part 1 (Planning)} continue to guide Part 2 website implementation:
+\begin{itemize}
+    \item \textbf{Use Case Diagram (Figure~\ref{fig:usecase}):} Models \textbf{Admin} (check/update details, input attendance, generate/view reports), \textbf{Teacher} (check details, input attendance, generate/view reports), and \textbf{Student} (view attendance reports).
+    \item \textbf{Level 0 Context DFD (Figure~\ref{fig:dfd0}):} Shows external data exchanges between all three user roles and the single \texttt{Student Attendance System} process.
+    \item \textbf{Level 1 DFD (Figure~\ref{fig:dfd1}):} Decomposes the system into four connected processes (\texttt{1.0 Login}, \texttt{2.0 Manage Students \& Teachers}, \texttt{3.0 Mark Attendance}, \texttt{4.0 View Reports}) linked directly across data stores \texttt{D1}--\texttt{D3}. Currently, Process \texttt{1.0} and stores \texttt{D1}--\texttt{D3} are built while Processes \texttt{2.0}--\texttt{4.0} are under active development.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.86\textwidth}{!}{%
+\begin{tikzpicture}[
+    actor/.style={draw=black!75, fill=gray!8, rectangle, rounded corners=2pt, minimum width=2.2cm, minimum height=0.9cm, font=\small\bfseries, align=center},
+    usecase/.style={draw=blue!55!black, fill=white, ellipse, minimum width=3.6cm, minimum height=1.0cm, font=\small, align=center},
+    boundary/.style={draw=red!55!black, thick, rectangle, inner sep=12pt},
+    rel/.style={-{Stealth[length=2.2mm]}, thick, draw=black!70}
+]
+    \node[usecase] (uc1) at (0, 3.6) {Check Details};
+    \node[usecase] (uc2) at (0, 2.25) {Update Details};
+    \node[usecase] (uc3) at (0, 0.9) {Generate Reports};
+    \node[usecase] (uc4) at (0, -0.45) {View Reports};
+    \node[usecase] (uc5) at (0, -1.8) {Input Attendance};
+
+    \node[boundary, fit=(uc1)(uc2)(uc3)(uc4)(uc5), label={[font=\small\bfseries]above:Student Attendance System}] {};
+
+    \node[actor] (admin) at (-5.0, 0.9) {Admin};
+    \node[actor] (teacher) at (5.0, 1.8) {Teacher};
+    \node[actor] (student) at (5.0, -0.7) {Student};
+
+    \draw[rel] (admin.east) -- (uc1.west);
+    \draw[rel] (admin.east) -- (uc2.west);
+    \draw[rel] (admin.east) -- (uc3.west);
+    \draw[rel] (admin.east) -- (uc4.west);
+    \draw[rel] (admin.east) -- (uc5.west);
+
+    \draw[rel] (teacher.west) -- (uc1.east);
+    \draw[rel] (teacher.west) -- (uc3.east);
+    \draw[rel] (teacher.west) -- (uc4.east);
+    \draw[rel] (teacher.west) -- (uc5.east);
+
+    \draw[rel] (student.west) -- (uc4.east);
+\end{tikzpicture}%
+}
+\caption{Use Case Diagram Established in Part 1 (Planning)}
+\label{fig:usecase}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[
+    entity/.style={draw=black!75, fill=gray!8, rectangle, minimum width=2.4cm, minimum height=0.95cm, font=\small\bfseries, align=center},
+    proc/.style={draw=blue!55!black, thick, fill=white, ellipse, minimum width=4.2cm, minimum height=2.0cm, font=\small\bfseries, align=center},
+    flow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
+    lbl/.style={font=\scriptsize, align=center}
+]
+    \node[proc] (sys) at (0, 0) {0.0\\Student Attendance\\System};
+    \node[entity] (teacher) at (-7.4, 0) {Teacher};
+    \node[entity] (student) at (7.4, 0) {Student};
+    \node[entity] (admin) at (0, -3.6) {Admin};
+
+    \draw[flow] ([yshift=8pt]teacher.east) -- node[lbl, above=3pt, pos=0.45] {Login / Mark Attendance /\\Report Request} (sys.166);
+    \draw[flow] (sys.194) -- node[lbl, below=3pt, pos=0.55] {Confirmation / Reports} ([yshift=-8pt]teacher.east);
+
+    \draw[flow] ([yshift=8pt]student.west) -- node[lbl, above=3pt, pos=0.45] {Login / View Attendance} (sys.14);
+    \draw[flow] (sys.346) -- node[lbl, below=3pt, pos=0.55] {Attendance Summary} ([yshift=-8pt]student.west);
+
+    \draw[flow] ([xshift=-12pt]admin.north) -- node[lbl, left=5pt] {Manage Students,\\Teachers \& Attendance} ([xshift=-12pt]sys.south);
+    \draw[flow] ([xshift=12pt]sys.south) -- node[lbl, right=5pt] {System Response\\\& Reports} ([xshift=12pt]admin.north);
+\end{tikzpicture}%
+}
+\caption{Level 0 Context Data Flow Diagram}
+\label{fig:dfd0}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    entity/.style={draw=black!75, fill=gray!8, rectangle, minimum width=2.4cm, minimum height=0.85cm, font=\small\bfseries, align=center},
+    proc/.style={draw=blue!55!black, thick, fill=white, ellipse, minimum width=3.5cm, minimum height=1.05cm, font=\small\bfseries, align=center},
+    store/.style={draw=black!75, thick, rectangle, minimum width=3.6cm, minimum height=0.8cm, font=\small, align=center, fill=gray!5},
+    flow/.style={-{Stealth[length=2mm]}, thick, draw=black!70},
+    lbl/.style={font=\scriptsize, align=center}
+]
+    \node[entity] (e1) at (-7.4, 4.5) {Admin / Teacher /\\Student};
+    \node[proc] (p1) at (0, 4.5) {1.0 Login\\\& Signup};
+    \node[store] (d1) at (7.4, 4.5) {D1: User Credentials\\(Admin / Teacher / Student)};
+
+    \node[entity] (e2) at (-7.4, 2.1) {Admin};
+    \node[proc] (p2) at (0, 2.1) {2.0 Manage\\Students \& Teachers};
+    \node[store] (d2) at (7.4, 2.1) {D2: Student \&\\Teacher Records};
+
+    \node[entity] (e3) at (-7.4, -0.3) {Teacher / Admin};
+    \node[proc] (p3) at (0, -0.3) {3.0 Mark\\Attendance};
+    \node[store] (d3) at (7.4, -0.3) {D3: Attendance\\Records};
+
+    \node[entity] (e4) at (-7.4, -2.7) {Admin / Teacher /\\Student};
+    \node[proc] (p4) at (0, -2.7) {4.0 View \&\\Generate Reports};
+
+    \draw[flow] ([yshift=5pt]e1.east) -- node[lbl, above=1pt] {Login / Signup} ([yshift=5pt]p1.west);
+    \draw[flow] ([yshift=-5pt]p1.west) -- node[lbl, below=1pt] {Session Redirect} ([yshift=-5pt]e1.east);
+    \draw[flow] (p1.east) -- node[lbl, above=1pt] {Read / Register} (d1.west);
+
+    \draw[flow] ([yshift=5pt]e2.east) -- node[lbl, above=1pt] {Manage Details} ([yshift=5pt]p2.west);
+    \draw[flow] ([yshift=-5pt]p2.west) -- node[lbl, below=1pt] {Updated Roster} ([yshift=-5pt]e2.east);
+    \draw[flow] (p2.east) -- node[lbl, above=1pt] {Save / Update} (d2.west);
+    \draw[flow] ([xshift=-26pt]d2.south) |- node[lbl, above=1pt, pos=0.75] {Fetch Roster} (p3.22 |- 0, 0.90) -- (p3.22);
+
+    \draw[flow] ([yshift=5pt]e3.east) -- node[lbl, above=1pt] {Date, Status} ([yshift=5pt]p3.west);
+    \draw[flow] ([yshift=-5pt]p3.west) -- node[lbl, below=1pt] {Confirmation} ([yshift=-5pt]e3.east);
+    \draw[flow] (p3.east) -- node[lbl, above=1pt] {Save Entries} (d3.west);
+
+    \draw[flow] ([yshift=5pt]e4.east) -- node[lbl, above=1pt] {Report Request} ([yshift=5pt]p4.west);
+    \draw[flow] ([yshift=-5pt]p4.west) -- node[lbl, below=1pt] {Attendance Report} ([yshift=-5pt]e4.east);
+    \draw[flow] (d3.south) |- node[lbl, below right, pos=0.65] {Fetch Attendance} (p4.east);
+
+    \draw[flow] (p1.south) -- node[lbl, left=2pt] {Authenticated} (p2.north);
+    \draw[flow] (p2.south) -- node[lbl, left=2pt] {Class List} (p3.north);
+    \draw[flow] (p3.south) -- node[lbl, left=2pt] {Marked Data} (p4.north);
+\end{tikzpicture}%
+}
+\caption{Connected Level 1 Data Flow Diagram Guiding Implementation}
+\label{fig:dfd1}
+\end{figure}

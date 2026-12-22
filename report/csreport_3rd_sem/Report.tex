@@ -1,0 +1,92 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GU|CS Seminar/Project Thesis - Report version
+% LaTeX Template
+% Version 6.9 (2023/11/26)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[progress]{csreport}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit}
+
+% Safe wrapped column helpers
+\newcolumntype{Y}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}[1]{>{\centering\arraybackslash}p{#1}}
+
+\graphicspath{{./Assets/}}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE METADATA
+%----------------------------------------------------------------------------------------
+\title{Student Attendance System}
+\author{Manash Jyoti Medhi}
+\authordesignation{PS-251-811-0020}
+\date{\today}
+\supervisor{Dr.\ Hasin Afzal Ahmed}
+\supervisordesignation{Department of Computer Science, Gauhati University}
+
+\begin{document}
+\pagestyle{plain}
+\maketitle
+
+%----------------------------------------------------------------------------------------
+%	DECLARATIONS & FRONT MATTER
+%----------------------------------------------------------------------------------------
+\declarationByGuide
+\declarationByStudent
+
+\startpreamble
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT
+%----------------------------------------------------------------------------------------
+\begin{abstract}
+This Seminar \# 2 progress report presents the 3rd-semester development update for the \textbf{Student Attendance System}, designed for the Department of Computer Science, Gauhati University. Following supervisor guidance to adopt a straightforward, maintainable architecture aligned directly with the initial project proposal, the engineering lifecycle is divided into \textbf{three structured parts}: \textbf{Part 1: Planning} (completed in Seminar \# 1, covering the problem statement, literature review, Use Case Diagram, Level 0 and Level 1 Data Flow Diagrams, and Entity-Relationship Diagram); \textbf{Part 2: Website Building} (currently ongoing, covering relational database construction, role authentication, and core web modules); and \textbf{Part 3: Finishing Steps} (upcoming testing, validation, and final report delivery).
+
+Under the ongoing \textbf{Part 2} milestone, the system is implemented using classic \textbf{HTML5}, \textbf{CSS3}, \textbf{Vanilla JavaScript}, \textbf{PHP 8 (PDO)}, and \textbf{MySQL} tailored for standard XAMPP deployment. All four relational database tables (\texttt{Admin}, \texttt{Teacher}, \texttt{Student}, and \texttt{Attendance}) have been defined in \texttt{database/schema.sql} with foreign keys, uniqueness rules, and realistic departmental seed records. Furthermore, complete role-based \textbf{Login} and \textbf{Signup} modules (\texttt{login.php}, \texttt{signup.php}, \texttt{logout.php}) along with PHP session role guards (\texttt{includes/auth.php}) and initial landing portals for \textbf{Admin}, \textbf{Teacher}, and \textbf{Student} have been built and verified. Remaining Part 2 website modules---student/teacher management CRUD, daily attendance marking, and automated percentage reports---along with Part 3 testing and finalization are scheduled for the subsequent phase.
+\end{abstract}
+
+%----------------------------------------------------------------------------------------
+%	CONTENTS, LIST OF TABLES, LIST OF FIGURES
+%----------------------------------------------------------------------------------------
+\clearpage
+\tableofcontents
+
+\clearpage
+\listoftables
+
+\clearpage
+\listoffigures
+
+%----------------------------------------------------------------------------------------
+%	MAIN TEXT - SECTIONS (EACH SECTION STARTS ON A NEW PAGE)
+%----------------------------------------------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+
+\input{MainText/01_introduction_and_plan}
+\clearpage
+\input{MainText/02_part1_recap}
+\clearpage
+\input{MainText/03_architecture_and_stack}
+\clearpage
+\input{MainText/04_database_and_seeding}
+\clearpage
+\input{MainText/05_auth_and_portal_foundation}
+\clearpage
+\input{MainText/06_upcoming_plan_and_summary}
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{section}{References}
+
+\bibliography{Preamble/report_bib}
+
+\end{document}

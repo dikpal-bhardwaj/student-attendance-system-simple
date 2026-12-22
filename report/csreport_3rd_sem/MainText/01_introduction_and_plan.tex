@@ -1,0 +1,56 @@
+\section{Introduction and Three-Part Project Plan}
+
+\subsection{Background and Objectives from Seminar \# 1}
+Monitoring student attendance is an essential academic activity across university departments, helping instructors track classroom participation and determine examination eligibility. In traditional manual registers, attendance is marked on paper sheets and compiled by hand, which consumes lecture time, creates storage and maintenance issues, makes percentage calculations error-prone, and slows down report preparation.
+
+During \textbf{Seminar \# 1}, the \textbf{Student Attendance System} was proposed as a practical web platform to digitize student information storage, daily attendance entry, automatic percentage calculation, and summary report generation for three user groups: \textbf{Administrators}, \textbf{Teachers}, and \textbf{Students}.
+
+\subsection{Three-Part Division of the Project Lifecycle}
+In accordance with departmental feedback to keep the implementation direct, simple, and structured around progressive milestones, the entire project is organized into \textbf{three clear parts} (Figure~\ref{fig:roadmap} and Table~\ref{tab:three_parts}):
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    done/.style={draw=green!50!black, thick, rectangle, rounded corners=3pt, fill=green!5, minimum width=4.3cm, minimum height=2.2cm, align=center, font=\scriptsize},
+    active/.style={draw=blue!60!black, very thick, rectangle, rounded corners=3pt, fill=blue!5, minimum width=4.6cm, minimum height=2.2cm, align=center, font=\scriptsize},
+    planned/.style={draw=gray!70, dashed, rectangle, rounded corners=3pt, fill=gray!5, minimum width=4.3cm, minimum height=2.2cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=2.3mm]}, thick, draw=blue!55!black}
+]
+    \node[done] (p1) at (0, 0) {\textbf{PART 1: Planning}\\[2pt]\textit{[Completed]}\\[3pt]Problem Study, Literature,\\Use Case, DFDs, ERD,\\Proposed Web Stack};
+    \node[active] (p2) at (5.35, 0) {\textbf{PART 2: Website Building}\\[2pt]\textit{[Ongoing --- This Report]}\\[3pt]MySQL Schema \& Seed Done;\\Login/Signup Done;\\Marking \& Reports Remaining};
+    \node[planned] (p3) at (10.7, 0) {\textbf{PART 3: Finishing Steps}\\[2pt]\textit{[Upcoming]}\\[3pt]Testing, Validation Polish,\\Print/Report QA,\\Final Report \& Demo};
+
+    \draw[arr] (p1.east) -- (p2.west);
+    \draw[arr] (p2.east) -- (p3.west);
+\end{tikzpicture}%
+}
+\caption{Three-Part Project Planning and Execution Roadmap}
+\label{fig:roadmap}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Three-Part Division of the Student Attendance System Project}
+\label{tab:three_parts}
+\small
+\begin{tabular}{Y{2.8cm} Y{3.4cm} Y{5.6cm} Z{2.2cm}}
+\toprule
+\textbf{Part} & \textbf{Phase Name} & \textbf{Scope and Deliverables} & \textbf{Status} \\
+\midrule
+Part 1 & Planning & Problem statement, objectives, literature survey, Use Case diagram, Level 0/1 DFDs, ERD, and technology selection. & Completed \\
+\addlinespace
+Part 2 & Website Building & Database schema \& seed data (\textbf{Done}); role-based Login/Signup \& portals for Admin, Teacher, Student (\textbf{Done}); Student/Teacher CRUD, attendance marking \& reports (\textbf{Remaining}). & Ongoing \\
+\addlinespace
+Part 3 & Finishing Steps & Cross-role testing, XAMPP verification, printable report refinements, documentation, and final seminar defense. & Upcoming \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Current Scope Accomplished Under Part 2 (Ongoing)}
+As Part 2 (\textit{Website Building}) is currently in progress, development began with the foundational data and authentication layers:
+\begin{enumerate}
+    \item Creating the relational database schema (\texttt{Admin}, \texttt{Teacher}, \texttt{Student}, \texttt{Attendance}) and seed dataset in \texttt{database/schema.sql}.
+    \item Implementing clean, dependency-free frontend pages in semantic \textbf{HTML5}, \textbf{CSS3}, and \textbf{Vanilla JavaScript} backed by \textbf{PHP 8 PDO}.
+    \item Building full \textbf{Login} and \textbf{Signup} workflows for every user role (\textbf{Admin}, \textbf{Teacher}, and \textbf{Student}) using PHP \texttt{password\_hash()} security and session-based portal isolation.
+\end{enumerate}
