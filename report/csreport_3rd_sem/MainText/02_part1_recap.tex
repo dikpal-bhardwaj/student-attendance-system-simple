@@ -1,7 +1,7 @@
-\section{Recap of Part 1: Planning and Conceptual Design}
+\section{Recap of Planning and Conceptual Design}
 
 \subsection{Literature Context}
-Literature reviewed during Part 1 established clear design guidelines for lightweight institutional attendance applications:
+Literature reviewed during the planning stage established clear design guidelines for lightweight institutional attendance applications:
 \begin{itemize}
     \item \textbf{Jadhav et al.\ (2025)} demonstrated how digital attendance systems built with structured web roles and database persistence reduce manual clerical errors \cite{jadhav2025}.
     \item \textbf{Kumawat et al.\ (2024)} structured web attendance portals around three clear roles---Administrators, Teachers, and Students---separating user management, attendance recording, and personal summary tracking \cite{kumawat2024}.
@@ -9,11 +9,11 @@ Literature reviewed during Part 1 established clear design guidelines for lightw
 \end{itemize}
 
 \subsection{Conceptual System Models (Use Case and DFDs)}
-The requirement diagrams designed during \textbf{Part 1 (Planning)} continue to guide Part 2 website implementation:
+The requirement diagrams designed during \textbf{Seminar \# 1} continue to guide ongoing website implementation:
 \begin{itemize}
     \item \textbf{Use Case Diagram (Figure~\ref{fig:usecase}):} Models \textbf{Admin} (check/update details, input attendance, generate/view reports), \textbf{Teacher} (check details, input attendance, generate/view reports), and \textbf{Student} (view attendance reports).
     \item \textbf{Level 0 Context DFD (Figure~\ref{fig:dfd0}):} Shows external data exchanges between all three user roles and the single \texttt{Student Attendance System} process.
-    \item \textbf{Level 1 DFD (Figure~\ref{fig:dfd1}):} Decomposes the system into four connected processes (\texttt{1.0 Login}, \texttt{2.0 Manage Students \& Teachers}, \texttt{3.0 Mark Attendance}, \texttt{4.0 View Reports}) linked directly across data stores \texttt{D1}--\texttt{D3}. Currently, Process \texttt{1.0} and stores \texttt{D1}--\texttt{D3} are built while Processes \texttt{2.0}--\texttt{4.0} are under active development.
+    \item \textbf{Level 1 DFD (Figure~\ref{fig:dfd1}):} Decomposes the system into four connected processes (\texttt{1.0 Login}, \texttt{2.0 Manage Students \& Teachers}, \texttt{3.0 Mark Attendance}, \texttt{4.0 View Reports}) linked directly across data stores \texttt{D1}--\texttt{D3}. Currently, Process \texttt{1.0} and stores \texttt{D1}--\texttt{D3} are implemented while Processes \texttt{2.0}--\texttt{4.0} are upcoming.
 \end{itemize}
 
 \begin{figure}[H]
@@ -51,7 +51,7 @@ The requirement diagrams designed during \textbf{Part 1 (Planning)} continue to 
     \draw[rel] (student.west) -- (uc4.east);
 \end{tikzpicture}%
 }
-\caption{Use Case Diagram Established in Part 1 (Planning)}
+\caption{Use Case Diagram Established During Seminar \# 1 Planning}
 \label{fig:usecase}
 \end{figure}
 
